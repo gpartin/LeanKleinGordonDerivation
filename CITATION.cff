@@ -6,7 +6,7 @@ authors:
   - family-names: "Partin"
     given-names: "G. D."
 version: "0.14.0-research"
-date-released: "2026-12-06"
+date-released: "2026-12-09"
 repository-code: "https://github.com/gpartin/LeanKleinGordonDerivation"
 license: MIT
 abstract: >-

@@ -1,6 +1,6 @@
 Deriving Klein-Gordon and Schrodinger from LFM - Stage 1
 
-We are beginning a ten-stage Lean derivation from the Paper 45 v40.5 Lattice
+We are beginning a fourteen-stage Lean derivation from the Paper 45 v40.5 Lattice
 Field Medium action. The two target continuum equations are
 
 (partial_t^2 - 12 Laplacian + 361) phi = 0

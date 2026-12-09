@@ -1,5 +1,12 @@
-import KleinGordonFormal.Core.KleinGordon008SchrodingerLimit
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+module
+
+public import KleinGordonFormal.Core.KleinGordon008SchrodingerLimit
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import KleinGordonFormal.Core.KleinGordon005Operator
+
+/-! # Free Schrodinger operator for finite mode sums -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -7,6 +14,7 @@ noncomputable section
 open Filter
 open scoped Topology ComplexConjugate
 
+/-- Complex scalar envelope on one slow-time and three slow-space coordinates. -/
 abbrev ComplexWave := ℝ → ℝ → ℝ → ℝ → ℂ
 
 /-! The arguments of `ComplexWave` in this stage are the slow coordinates
@@ -14,35 +22,47 @@ abbrev ComplexWave := ℝ → ℝ → ℝ → ℝ → ℂ
 Stage 8.  This interpretation is part of the readout, not a new lattice
 field. -/
 
+/-- Data specifying one complex Schrödinger plane-wave envelope. -/
 structure ComplexModeSpec where
+  /-- Complex amplitude of the envelope mode. -/
   amplitude : ℂ
+  /-- Constant real phase offset. -/
   phase : ℝ
+  /-- Spatial wave vector in slow coordinates. -/
   k : WaveVector
 
+/-- Complex plane-wave envelope at a prescribed frequency. -/
 def complexWaveAt (A : ℂ) (phase : ℝ) (k : WaveVector) (omega : ℝ) : ComplexWave :=
   fun t x y z => A * Complex.exp
     (Complex.I * (phase + k.1 * x + k.2.1 * y + k.2.2 * z - omega * t))
 
+/-- Interpret one complex mode using a supplied frequency function. -/
 def complexModeWith (freq : ComplexModeSpec → ℝ) (m : ComplexModeSpec) : ComplexWave :=
   complexWaveAt m.amplitude m.phase m.k (freq m)
 
+/-- Finite sum of complex modes using a supplied frequency function. -/
 def complexWavesWith (freq : ComplexModeSpec → ℝ)
     (modes : List ComplexModeSpec) : ComplexWave :=
   fun t x y z => (modes.map fun m => complexModeWith freq m t x y z).sum
 
+/-- Finite mode sum using the limiting Schrödinger frequency. -/
 def schrodingerWaveSum (modes : List ComplexModeSpec) : ComplexWave :=
   complexWavesWith (fun m => schrodingerSymbol m.k) modes
 
+/-- Finite mode sum using the exact scaled rest-envelope frequency. -/
 def scaledEnvelopeWaveSum (h : ℝ) (modes : List ComplexModeSpec) : ComplexWave :=
   complexWavesWith (fun m => scaledEnvelopeFrequency h m.k) modes
 
+/-- Second derivative of a one-dimensional complex function. -/
 def complexSecond (f : ℝ → ℂ) (s : ℝ) : ℂ := deriv (deriv f) s
 
+/-- Cartesian spatial Laplacian of a complex envelope. -/
 def complexLaplacian (f : ComplexWave) (t x y z : ℝ) : ℂ :=
   complexSecond (fun a => f t a y z) x +
   complexSecond (fun a => f t x a z) y +
   complexSecond (fun a => f t x y a) z
 
+/-- Free Schrödinger operator with its coefficient inherited from the KG limit. -/
 def schrodingerOperator (f : ComplexWave) (t x y z : ℝ) : ℂ :=
   Complex.I * deriv (fun a => f a x y z) t +
     (speedSq / (2 * chi0) : ℝ) * complexLaplacian f t x y z
@@ -64,20 +84,12 @@ theorem complex_I_real_factor_square (b : ℝ) :
         (Complex.I * Complex.I) * ((b : ℂ) * (b : ℂ)) := by ring
     _ = -((b : ℂ) ^ 2) := by rw [Complex.I_mul_I]; ring
 
-private theorem hasDerivAt_complex_list_sum (ms : List α) (f f' : α → ℝ → ℂ)
-    (h : ∀ m x, HasDerivAt (f m) (f' m x) x) (x : ℝ) :
-    HasDerivAt (fun z => (ms.map fun m => f m z).sum)
-      (ms.map fun m => f' m x).sum x := by
-  induction ms with
-  | nil => simpa using hasDerivAt_const x (0 : ℂ)
-  | cons m ms ih => convert (h m x).add ih using 1 <;> rfl
-
 theorem first_affine_cexp_sum (ms : List α) (A : α → ℂ) (a b : α → ℝ) (x : ℝ) :
     deriv (fun z : ℝ => (ms.map fun m =>
       A m * Complex.exp (Complex.I * (a m + b m * z))).sum) x =
       (ms.map fun m => A m * (Complex.I * (b m : ℂ)) *
         Complex.exp (Complex.I * (a m + b m * x))).sum := by
-  exact (hasDerivAt_complex_list_sum ms
+  exact (hasDerivAt_list_sum ms
     (fun m z => A m * Complex.exp (Complex.I * (a m + b m * z)))
     (fun m z => A m * (Complex.I * (b m : ℂ)) *
       Complex.exp (Complex.I * (a m + b m * z)))
@@ -88,12 +100,7 @@ theorem second_affine_cexp_sum (ms : List α) (A : α → ℂ) (a b : α → ℝ
       A m * Complex.exp (Complex.I * (a m + b m * z))).sum) x =
       (ms.map fun m => -((b m : ℂ) ^ 2) *
         (A m * Complex.exp (Complex.I * (a m + b m * x)))).sum := by
-  have h₁ := hasDerivAt_complex_list_sum ms
-    (fun m z => A m * Complex.exp (Complex.I * (a m + b m * z)))
-    (fun m z => A m * (Complex.I * (b m : ℂ)) *
-      Complex.exp (Complex.I * (a m + b m * z)))
-    (fun m z => affine_cexp_deriv (A m) (a m) (b m) z)
-  have h₂ := hasDerivAt_complex_list_sum ms
+  have h₂ := hasDerivAt_list_sum ms
     (fun m z => A m * (Complex.I * (b m : ℂ)) *
       Complex.exp (Complex.I * (a m + b m * z)))
     (fun m z => -((b m : ℂ) ^ 2) *
@@ -116,7 +123,7 @@ theorem second_affine_cexp_sum (ms : List α) (A : α → ℂ) (a b : α → ℝ
       A m * Complex.exp (Complex.I * (a m + b m * z))).sum) =
       (fun z : ℝ => (ms.map fun m => A m * (Complex.I * (b m : ℂ)) *
         Complex.exp (Complex.I * (a m + b m * z))).sum) from
-    funext fun z => (h₁ z).deriv, (h₂ x).deriv]
+    funext (first_affine_cexp_sum ms A a b), (h₂ x).deriv]
 
 private theorem first_complex_wave_slice (ms : List α) (A : α → ℂ)
     (a b : α → ℝ) (slice : ℝ → ℂ) (s : ℝ)
@@ -127,14 +134,21 @@ private theorem first_complex_wave_slice (ms : List α) (A : α → ℂ)
   rw [funext h]
   exact first_affine_cexp_sum ms A a b s
 
-private theorem second_complex_wave_slice (ms : List α) (A : α → ℂ)
-    (a b : α → ℝ) (slice : ℝ → ℂ) (s : ℝ)
-    (h : ∀ q, slice q = (ms.map fun m =>
-      A m * Complex.exp (Complex.I * (a m + b m * q))).sum) :
-    complexSecond slice s = (ms.map fun m => -((b m : ℂ) ^ 2) *
-      (A m * Complex.exp (Complex.I * (a m + b m * s)))).sum := by
-  rw [funext h]
-  exact second_affine_cexp_sum ms A a b s
+private theorem second_complex_wave_slice (freq : ComplexModeSpec → ℝ)
+    (ms : List ComplexModeSpec) (t : ℝ) (slice : ℝ → WaveVector)
+    (offset slope : ComplexModeSpec → ℝ) (s : ℝ)
+    (phase : ∀ q m, m.phase + m.k.1 * (slice q).1 + m.k.2.1 * (slice q).2.1 +
+      m.k.2.2 * (slice q).2.2 - freq m * t = offset m + slope m * q) :
+    complexSecond (fun q => complexWavesWith freq ms t (slice q).1 (slice q).2.1 (slice q).2.2) s =
+      (ms.map fun m => -((slope m : ℂ) ^ 2) *
+        complexModeWith freq m t (slice s).1 (slice s).2.1 (slice s).2.2).sum := by
+  have mode (q : ℝ) (m : ComplexModeSpec) :
+      complexModeWith freq m t (slice q).1 (slice q).2.1 (slice q).2.2 =
+        m.amplitude * Complex.exp (Complex.I * (offset m + slope m * q)) := by
+    simp only [complexModeWith, complexWaveAt, ← Complex.ofReal_add, ← Complex.ofReal_mul,
+      ← Complex.ofReal_sub, phase]
+  simpa only [complexWavesWith, mode] using
+    second_affine_cexp_sum ms ComplexModeSpec.amplitude offset slope s
 
 theorem complex_wave_sum_time (freq : ComplexModeSpec → ℝ)
     (ms : List ComplexModeSpec) (t x y z : ℝ) :
@@ -163,66 +177,36 @@ private theorem complex_wave_sum_x (freq : ComplexModeSpec → ℝ)
     complexSecond (fun a => complexWavesWith freq ms t a y z) x =
       (ms.map fun m => -((m.k.1 : ℂ) ^ 2) *
         complexModeWith freq m t x y z).sum := by
-  rw [second_complex_wave_slice ms ComplexModeSpec.amplitude
+  exact second_complex_wave_slice freq ms t (fun q => (q, y, z))
     (fun m => m.phase + m.k.2.1 * y + m.k.2.2 * z - freq m * t)
-    (fun m => m.k.1) _ x]
-  · apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    simp only [complexModeWith, complexWaveAt]
-    push_cast
-    ring_nf
-  · intro q
-    simp only [complexWavesWith, complexModeWith, complexWaveAt]
-    apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    push_cast
-    ring_nf
+    (fun m => m.k.1) x (by
+      intro q m
+      dsimp
+      ring)
 
 private theorem complex_wave_sum_y (freq : ComplexModeSpec → ℝ)
     (ms : List ComplexModeSpec) (t x y z : ℝ) :
     complexSecond (fun a => complexWavesWith freq ms t x a z) y =
       (ms.map fun m => -((m.k.2.1 : ℂ) ^ 2) *
         complexModeWith freq m t x y z).sum := by
-  rw [second_complex_wave_slice ms ComplexModeSpec.amplitude
+  exact second_complex_wave_slice freq ms t (fun q => (x, q, z))
     (fun m => m.phase + m.k.1 * x + m.k.2.2 * z - freq m * t)
-    (fun m => m.k.2.1) _ y]
-  · apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    simp only [complexModeWith, complexWaveAt]
-    push_cast
-    ring_nf
-  · intro q
-    simp only [complexWavesWith, complexModeWith, complexWaveAt]
-    apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    push_cast
-    ring_nf
+    (fun m => m.k.2.1) y (by
+      intro q m
+      dsimp
+      ring)
 
 private theorem complex_wave_sum_z (freq : ComplexModeSpec → ℝ)
     (ms : List ComplexModeSpec) (t x y z : ℝ) :
     complexSecond (fun a => complexWavesWith freq ms t x y a) z =
       (ms.map fun m => -((m.k.2.2 : ℂ) ^ 2) *
         complexModeWith freq m t x y z).sum := by
-  rw [second_complex_wave_slice ms ComplexModeSpec.amplitude
+  exact second_complex_wave_slice freq ms t (fun q => (x, y, q))
     (fun m => m.phase + m.k.1 * x + m.k.2.1 * y - freq m * t)
-    (fun m => m.k.2.2) _ z]
-  · apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    simp only [complexModeWith, complexWaveAt]
-    push_cast
-    ring_nf
-  · intro q
-    simp only [complexWavesWith, complexModeWith, complexWaveAt]
-    apply congrArg List.sum
-    apply List.map_congr_left
-    intro m hm
-    push_cast
-    ring_nf
+    (fun m => m.k.2.2) z (by
+      intro q m
+      dsimp
+      ring)
 
 private theorem complex_schrodinger_mode_cancel
     (c kx ky kz : ℝ) (w : ℂ) :

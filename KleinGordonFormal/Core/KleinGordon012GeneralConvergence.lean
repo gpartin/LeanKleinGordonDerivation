@@ -1,5 +1,11 @@
-import KleinGordonFormal.Core.KleinGordon011GeneralStability
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import KleinGordonFormal.Core.KleinGordon011GeneralStability
+public import Mathlib.Analysis.SpecialFunctions.Exp
+
+/-! # Finite-time residual-driven evolution bound -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -7,9 +13,11 @@ noncomputable section
 open Filter
 open scoped Topology
 
+/-- One-step amplification factor in the uniform stability estimate. -/
 def growthFactor (dt : ℝ) : ℝ :=
   1 + (forceLipschitz + 1) * dt
 
+/-- Closed-form upper bound after `n` forced evolution steps. -/
 def iterationError (dt E0 R : ℝ) (n : ℕ) : ℝ :=
   growthFactor dt ^ n * (E0 + (n : ℝ) * dt * R)
 
@@ -106,7 +114,6 @@ theorem iterationError_finite_time_bound (dt E0 R T : ℝ) (n : ℕ)
     (horizon : (n : ℝ) * dt ≤ T) :
     iterationError dt E0 R n ≤
       Real.exp ((forceLipschitz + 1) * T) * (E0 + T * R) := by
-  have hT : 0 ≤ T := le_trans (mul_nonneg (by positivity) hdt) horizon
   have hpow := growth_power_exp_bound dt T n hdt horizon
   have hinside : E0 + (n : ℝ) * dt * R ≤ E0 + T * R := by
     have hscaled := mul_le_mul_of_nonneg_right horizon hR
@@ -116,9 +123,11 @@ theorem iterationError_finite_time_bound (dt E0 R T : ℝ) (n : ℕ)
     (add_nonneg hE0 (mul_nonneg (mul_nonneg (by positivity) hdt) hR))
     (Real.exp_nonneg _)
 
+/-- Phase state reconstructed from two consecutive scalar lattice layers. -/
 def phaseFromLayers (dt : ℝ) (u : ℕ → Site → ℝ) (n : ℕ) : ScalarPhase :=
   ⟨u (n + 1), fun x => (u (n + 1) x - u n x) / dt⟩
 
+/-- Defect of a lattice history from the exact centered scalar recurrence. -/
 def centeredResidual (dt : ℝ) (u : ℕ → Site → ℝ)
     (n : ℕ) (x : Site) : ℝ :=
   (u (n + 2) x - 2 * u (n + 1) x + u n x) / dt ^ 2 -

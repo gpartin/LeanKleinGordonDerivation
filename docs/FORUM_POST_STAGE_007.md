@@ -15,7 +15,7 @@ the derived transverse tangent, exact centered lattice modes, explicit
 spatial and timestep errors, the normalized long-wave readout, finite-wave-
 sum convergence, and the differential operator identity.
 
-This completes the Klein-Gordon handoff but not the ten-stage project. Stage 8
+This completes the Klein-Gordon handoff but not the fourteen-stage project. Stage 8
 will select the derived positive-frequency branch, remove its rest phase, and
 test whether the low-momentum envelope yields the Schrodinger symbol.
 

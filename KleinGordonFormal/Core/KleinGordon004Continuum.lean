@@ -1,6 +1,12 @@
-import KleinGordonFormal.Core.KleinGordon003LatticeDispersion
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+module
+
+public import KleinGordonFormal.Core.KleinGordon003LatticeDispersion
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+
+/-! # Long-wave spectral limit and explicit symbol errors -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -8,10 +14,13 @@ noncomputable section
 open Filter
 open scoped Topology
 
+/-- Scale every component of a wave vector by the lattice refinement parameter. -/
 def scaleWave (h : ℝ) (k : WaveVector) : WaveVector := (h*k.1, h*k.2.1, h*k.2.2)
 
+/-- Euclidean squared norm of a wave vector. -/
 def waveNormSq (k : WaveVector) : ℝ := k.1^2 + k.2.1^2 + k.2.2^2
 
+/-- Isotropic second-moment coefficient of the C19 stencil. -/
 def speedSq : ℝ := 2 * (positiveBonds.map fun b =>
   (b.weight : ℝ) * (b.offset.1 : ℝ)^2).sum
 
@@ -24,6 +33,7 @@ theorem c19_isotropic_moment (k : WaveVector) :
 theorem c19_speed_squared : speedSq = 12 := by
   norm_num [speedSq, positiveBonds]
 
+/-- Fourth-order C19 moment controlling the spatial symbol error. -/
 def spatialErrorWeight (k : WaveVector) : ℝ :=
   (positiveBonds.map fun b => (b.weight : ℝ) * (dotSite k b.offset)^4).sum / 6
 
@@ -96,8 +106,10 @@ the squared spacing. The onsite rest-frequency term is measured separately. -/
 def refinedEnergySq (h : ℝ) (k : WaveVector) : ℝ :=
   square chi0 + spaceSymbol (scaleWave h k) / h^2
 
+/-- Squared energy of the normalized long-wave spectral readout. -/
 def limitingEnergySq (k : WaveVector) : ℝ := square chi0 + speedSq * waveNormSq k
 
+/-- Squared-frequency readout associated with the centered-time symbol. -/
 def timeReadout (dt omega : ℝ) : ℝ := timeSymbol dt omega / dt^2
 
 theorem native_zoom_identity (h dt omega : ℝ) (k : WaveVector) (hdt : dt ≠ 0)
@@ -202,9 +214,11 @@ theorem refinement_schedule (h energySq : ℝ) (hh : h ≠ 0) :
     apply (div_le_iff₀ hd).2
     nlinarith [mul_nonneg hp.le hs]
 
+/-- Stable centered-time step selected for a refined spatial mode. -/
 def sampleStep (h : ℝ) (k : WaveVector) : ℝ :=
   refinementDt h (nativeModeEnergySq chi0 (scaleWave h k))
 
+/-- Positive resolved lattice frequency at refinement scale `h`. -/
 def sampledOmega (h : ℝ) (k : WaveVector) : ℝ :=
   resolvedFrequency (sampleStep h k) (nativeModeEnergySq chi0 (scaleWave h k))
 
@@ -221,6 +235,7 @@ theorem sampled_modes_exact (h : ℝ) (k : WaveVector) (hh : h ≠ 0) :
   have he := resolved_exact _ _ hs.1 (native_band_nonnegative _) hs.2.2
   exact ⟨(discrete_dispersion_iff ..).mpr he.1, (discrete_dispersion_iff ..).mpr he.2⟩
 
+/-- Normalized squared-energy readout of an exact sampled lattice mode. -/
 def sampledEnergySq (h : ℝ) (k : WaveVector) : ℝ :=
   square chi0 + (timeReadout (sampleStep h k) (sampledOmega h k) - square chi0) / h^2
 
@@ -242,6 +257,7 @@ theorem continuum_dispersion (positive : Bool) (k : WaveVector) :
   cases positive <;> simp [continuumFrequency, (sampled_energy_limit k).limUnder_eq,
     Real.sq_sqrt (limiting_energy_nonnegative k)]
 
+/-- Signed frequency obtained from the sampled normalized energy readout. -/
 def sampledReadoutFrequency (positive : Bool) (h : ℝ) (k : WaveVector) : ℝ :=
   if positive then Real.sqrt (sampledEnergySq h k) else -Real.sqrt (sampledEnergySq h k)
 

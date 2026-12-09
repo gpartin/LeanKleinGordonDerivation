@@ -1,4 +1,10 @@
-import KleinGordonFormal.Core.KleinGordon007Certificate
+module
+
+public import KleinGordonFormal.Core.KleinGordon004Continuum
+
+/-! # Positive-frequency low-momentum envelope limit -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -12,13 +18,17 @@ branch already derived from the Paper 45 v40.5 action.  No independent mass
 shell is assumed here.
 -/
 
+/-- Squared spatial kinetic contribution of a continuum wave vector. -/
 def modeKineticSq (k : WaveVector) : ℝ := speedSq * waveNormSq k
 
+/-- Positive-frequency energy after subtracting the rest frequency. -/
 def restEnvelopeEnergy (q : ℝ) : ℝ :=
   Real.sqrt (square chi0 + q) - chi0
 
+/-- Leading low-momentum Schrödinger energy as a function of kinetic square. -/
 def schrodingerEnergyFromQ (q : ℝ) : ℝ := q / (2 * chi0)
 
+/-- Exact remainder after separating the Schrödinger energy term. -/
 def schrodingerRemainderFromQ (q : ℝ) : ℝ :=
   -(q ^ 2) /
     (2 * chi0 * (Real.sqrt (square chi0 + q) + chi0) ^ 2)
@@ -92,8 +102,10 @@ theorem schrodinger_remainder_bound_from_action (q : ℝ) (hq : 0 ≤ q) :
   apply (div_le_div_iff₀ hleft hright).2
   exact mul_le_mul_of_nonneg_left hdenomOrder (sq_nonneg q)
 
+/-- Positive-frequency branch of the v40.5 Klein--Gordon dispersion. -/
 def v405PositiveFrequency (k : WaveVector) : ℝ := continuumFrequency true k
 
+/-- Positive-frequency branch after removing the native rest frequency. -/
 def v405RestEnvelopeFrequency (k : WaveVector) : ℝ :=
   v405PositiveFrequency k - chi0
 
@@ -126,9 +138,11 @@ theorem modeKineticSq_scale (h : ℝ) (k : WaveVector) :
   rw [modeKineticSq, waveNormSq_scale, modeKineticSq]
   ring
 
+/-- Rest-removed frequency in the slow-time low-momentum scaling. -/
 def scaledEnvelopeFrequency (h : ℝ) (k : WaveVector) : ℝ :=
   v405RestEnvelopeFrequency (scaleWave h k) / h ^ 2
 
+/-- Fourier symbol of the limiting free Schrödinger operator. -/
 def schrodingerSymbol (k : WaveVector) : ℝ :=
   modeKineticSq k / (2 * chi0)
 

@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal
 
 namespace KleinGordonFormal
@@ -20,7 +22,10 @@ example (ms : List ComplexModeSpec) (t x y z : ℝ) :
 #print axioms derived_waves_solve_KG
 #print axioms finite_schrodinger_waves_solve_native_equation
 #print axioms scaled_envelope_wave_sum_limit
+#print axioms c19_hessian_compatible_of_contDiff
+#print axioms c19_isotropicWave_of_contDiff
 #print axioms smooth_standard_KG_general_convergence
+#print axioms smooth_standard_KG_native_evolution_bound
 #print axioms smooth_standard_KG_family_converges
 
 end KleinGordonFormal

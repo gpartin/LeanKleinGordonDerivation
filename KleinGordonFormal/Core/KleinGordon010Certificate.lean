@@ -1,4 +1,11 @@
-import KleinGordonFormal.Core.KleinGordon009SchrodingerOperator
+module
+
+public import KleinGordonFormal.Core.KleinGordon007Certificate
+public import KleinGordonFormal.Core.KleinGordon009SchrodingerOperator
+
+/-! # Joint Klein-Gordon and Schrodinger certificate -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -19,26 +26,37 @@ The cumulative certificate keeps the two limits in their logical order:
 
 No independent Klein--Gordon mass shell or Schrödinger dispersion is assumed.
 -/
+/-- Cumulative certificate linking the v40.5 scalar tangent first to
+Klein--Gordon and then to its positive-frequency Schrödinger limit. -/
 structure V405KleinGordonSchrodingerCertificate : Prop where
+  /-- Previously established Klein--Gordon certificate. -/
   kleinGordon : V405KleinGordonCertificate
+  /-- Positive branch inherited from the action-derived dispersion. -/
   positiveFrequency : ∀ k,
     v405PositiveFrequency k = Real.sqrt (square chi0 + modeKineticSq k)
+  /-- Exact rest-envelope decomposition into leading term and remainder. -/
   restEnvelopeExact : ∀ k,
     v405RestEnvelopeFrequency k =
       schrodingerEnergyFromQ (modeKineticSq k) +
         schrodingerRemainderFromQ (modeKineticSq k)
+  /-- Explicit bound on the low-momentum remainder. -/
   restEnvelopeError : ∀ k,
     |v405RestEnvelopeFrequency k - schrodingerEnergyFromQ (modeKineticSq k)| ≤
       modeKineticSq k ^ 2 / (8 * chi0 ^ 3)
+  /-- Scaled rest-envelope symbol converges to the Schrödinger symbol. -/
   scaledSymbolLimit : ∀ k,
     Tendsto (fun h => scaledEnvelopeFrequency h k) (𝓝[≠] 0)
       (𝓝 (schrodingerSymbol k))
+  /-- Finite scaled envelope sums converge pointwise to Schrödinger sums. -/
   scaledWaveLimit : ∀ ms t x y z,
     Tendsto (fun h => scaledEnvelopeWaveSum h ms t x y z) (𝓝[≠] 0)
       (𝓝 (schrodingerWaveSum ms t x y z))
+  /-- Native Schrödinger Laplacian coefficient. -/
   coefficient : speedSq / (2 * chi0) = 6 / 19
+  /-- Limiting finite sums solve the abstract Schrödinger operator. -/
   schrodingerOperatorIdentity : ∀ ms t x y z,
     schrodingerOperator (schrodingerWaveSum ms) t x y z = 0
+  /-- Limiting finite sums solve the explicit native-unit equation. -/
   nativeSchrodingerEquation : ∀ ms t x y z,
     Complex.I * deriv (fun a => schrodingerWaveSum ms a x y z) t +
       (6 / 19 : ℝ) * complexLaplacian (schrodingerWaveSum ms) t x y z = 0

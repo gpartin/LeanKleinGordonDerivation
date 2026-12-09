@@ -14,9 +14,12 @@ the native spatial-force defect bound `2 Ms`. Applying it in time gives
 
 The stage also proves, for an arbitrary Cartesian Hessian, that the nine
 undirected C19 bonds cancel every mixed term and yield exactly `12` times its
-trace. Under the ordinary local Hessian chain-rule relation, a standard smooth
-Klein-Gordon solution therefore supplies the C19 directional reference used
-by the consistency theorem.
+trace. It then proves the formerly separate chain-rule premise: joint spatial
+`C^2` regularity identifies every positive-bond directional second derivative
+with the corresponding symmetric Cartesian-Hessian contraction. A standard
+smooth Klein-Gordon solution therefore supplies the C19-isotropic directional
+reference used by the consistency theorem without an inserted compatibility
+axiom.
 
 Combining consistency with Stage 12 yields the explicit finite-time estimate
 
@@ -25,4 +28,5 @@ exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
 ```
 
 The [Stage 13 audit](../scripts/AuditStage013.lean) checks Taylor consistency,
-Hessian isotropy, the native-force defect, and the combined estimate.
+the `C^2` Hessian bridge, C19 isotropy, the native-force defect, and the
+combined estimate.

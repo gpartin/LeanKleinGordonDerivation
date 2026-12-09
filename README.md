@@ -20,11 +20,13 @@ These are the free Klein-Gordon and free Schrodinger equations in the native
 coordinate units of the proved readouts.
 
 Stages 11-14 leave the plane-wave sector. For arbitrary smooth standard
-Klein-Gordon reference trajectories satisfying the ordinary local Hessian
-chain-rule relation, Lean proves that the exact native scalar evolution
-converges sitewise in both position and staggered velocity on every fixed
-finite time horizon when the time step, initial mismatch, and uniform
-fourth-directional long-wave defect tend to zero. The explicit bound is
+Klein-Gordon reference trajectories satisfying C19 isotropy, Lean proves that
+the exact native scalar evolution converges sitewise in both position and
+staggered velocity on every fixed finite time horizon when the time step,
+initial mismatch, and uniform fourth-directional long-wave defect tend to
+zero. Joint spatial `C^2` regularity is proved to supply the required C19
+isotropy through the ordinary chain rule, Hessian symmetry, and the weighted
+C19 second moment. The explicit bound is
 
 ```text
 exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
@@ -94,9 +96,11 @@ not independently repeat the canonical finite-torus global-sum theorem.
   residual-driven reference trajectories and derive an explicit finite-time
   error bound.
 - [Stage 13](docs/STAGE_013.md): derive time and C19 spatial consistency from
-  Taylor's theorem, prove Hessian isotropy, and combine them with Stage 12.
+  Taylor's theorem, prove the `C^2`-to-C19-isotropy bridge, and combine it with
+  Stage 12.
 - [Stage 14](docs/STAGE_014.md): construct the exact native phase evolution
-  and prove sitewise convergence for general smooth non-plane-wave families.
+  and prove sitewise convergence for smooth non-plane-wave families satisfying
+  the stated isotropy and derivative bounds.
 
 ## Scope
 
@@ -115,6 +119,23 @@ it is not a theorem for every bounded lattice datum, a nonlinear v40.5
 trajectory, or fixed-physical-scale interpolation as lattice spacing tends to
 zero. See the precise [claim boundary](docs/CLAIM_BOUNDARY.md) and [red-team
 audit](docs/RED_TEAM.md).
+
+The action is deliberately identified as the named Paper 45 v40.5 action.
+This repository does not use the phrase "current canonical LFM" as a theorem
+premise or conclusion; repository-wide framework authority is a separate
+versioning decision.
+
+## Review provenance
+
+LeanPool [PR 1264](https://github.com/LeanPool/lean-pool/pull/1264), merged on
+2026-12-09, produced two source-level improvements that are backported here:
+deriving C19 bond-Hessian compatibility from joint spatial `C^2` regularity,
+and tightening the headline evolution assumptions and exposition.
+The C19 Hessian contraction overlaps the maintained second-moment geometry in
+the LeanPool lattice-Dirac and C19 field-sector projects; those antecedents are
+credited rather than presented as a new geometric discovery. The complete
+[LeanPool backport audit](docs/LEANPOOL_BACKPORT_AUDIT.md) records which prior
+reviews were applicable and which were intentionally excluded.
 
 ## Build and verify
 

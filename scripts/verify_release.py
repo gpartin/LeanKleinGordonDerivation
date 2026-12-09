@@ -24,6 +24,7 @@ def run(*command: str) -> str:
         cwd=ROOT,
         check=True,
         text=True,
+        encoding="utf-8",
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
@@ -78,14 +79,14 @@ def main() -> int:
         "AuditStage010.lean": 3,
         "AuditStage011.lean": 3,
         "AuditStage012.lean": 3,
-        "AuditStage013.lean": 4,
+        "AuditStage013.lean": 6,
         "AuditStage014.lean": 4,
     }
     for filename, expected in stage_reports.items():
         report = run("lake", "env", "lean", f"scripts/{filename}")
         check_axiom_reports(report, expected, filename)
     report = run("lake", "env", "lean", "KleinGordonFormal/PublicationAudit.lean")
-    check_axiom_reports(report, 6, "PublicationAudit.lean")
+    check_axiom_reports(report, 9, "PublicationAudit.lean")
     print("V405_KG_SCHRODINGER_GENERAL_EVOLUTION_VERIFICATION_PASS")
     return 0
 

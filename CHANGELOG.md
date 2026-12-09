@@ -20,6 +20,20 @@
   constant `2`.
 - Construct the exact native phase evolution and prove general smooth
   non-plane-wave long-wave convergence with an explicit error envelope.
+- Backport the LeanPool review proof that joint spatial `C^2` regularity
+  implies C19 bond-Hessian compatibility and hence C19 isotropy.
+- Tighten the public convergence assumptions, derivative-bound exposition,
+  imports, and repeated Taylor/phase proofs to the reviewed LeanPool head.
+- Record a complete cross-PR LeanPool audit, including shared C19 geometry
+  credit and the deliberate exclusion of unrelated Dirac/Fierz/Maxwell code.
+- Adopt Lean 4.36 module/public-import boundaries and make the standalone root
+  re-export both the cumulative KG/Schrodinger certificate and the evolution
+  chain; this keeps Stages 6-10 visible to downstream audits.
+- Make the Python release verifier decode Lean output as UTF-8 on Windows and
+  expand its kernel audit to cover the new `C^2` bridge declarations.
+- Record LeanPool PR 1264 as merged at archive commit `642b568b379c` and add
+  the previously missed action-derived Dirac replacement PR 972 to the
+  cross-project backport audit.
 
 ## 0.7.0-research — 2026-11-16
 

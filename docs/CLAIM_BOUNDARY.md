@@ -76,12 +76,17 @@ iterates that bound. Stage 13 derives consistency from Taylor's theorem for
 arbitrary smooth time traces and bond-direction traces, and Stage 14
 constructs the native phase evolution and proves convergence.
 
-For a smooth standard Klein-Gordon reference family, Lean requires the local
-chain-rule relation between each C19 directional second derivative and the
-Cartesian Hessian. It proves from the C19 weights that all mixed Hessian terms
-cancel and the remaining trace coefficient is exactly `12`. If `Mt` uniformly
-bounds fourth time derivatives and `Ms` uniformly bounds fourth derivatives
-along the positive C19 bonds, the finite-time phase error is bounded by
+For a smooth standard Klein-Gordon reference family, the headline evolution
+theorems require the C19 directional Laplacian to agree with `12` times the
+Cartesian Laplacian at sampled sites. Lean proves that joint spatial `C^2`
+regularity supplies this identity: the chain rule identifies each bond
+directional second derivative with the Cartesian Hessian, symmetry identifies
+the mixed entries, and the weighted C19 second moment cancels those mixed
+entries while giving the trace coefficient `12`. Thus the chain-rule/Hessian
+compatibility is derived from ordinary regularity rather than left as a free
+physical premise. If `Mt` uniformly bounds fourth time derivatives and `Ms`
+uniformly bounds fourth derivatives along the positive C19 bonds, the
+finite-time phase error is bounded by
 
 ```text
 exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
@@ -113,3 +118,6 @@ The release does not prove:
 
 The lattice coordinates and time used here are external mathematical
 coordinates. No internal wave-clock or wave-ruler identification is claimed.
+
+The root is the explicitly named Paper 45 v40.5 action. This scoped derivation
+does not itself promote that action to repository-wide canonical authority.

@@ -23,6 +23,8 @@ linters without that theorem is not completion.
 6. Prove the consistency bridge from Taylor's theorem and C19 Hessian geometry,
    then distinguish the resulting native-coordinate long-wave evolution
    theorem from the separately normalized spectral readout.
+7. Derive the bond-Hessian compatibility and C19 isotropy premise from joint
+   spatial `C^2` regularity rather than leaving it as an independent input.
 
 ## Disallowed mechanisms
 
@@ -54,8 +56,15 @@ recurrence, not a new equation.
 
 ## Claim boundary
 
-All six mathematical gates are implemented. The supported claim is general
+All seven mathematical gates are implemented. The supported claim is general
 sitewise finite-time convergence of the constructed linear native scalar
 evolution to smooth standard Klein-Gordon reference families in a long-wave
 regime. It must not be described as nonlinear v40.5 convergence, convergence
 from every lattice datum, or a fixed-physical-scale interpolation limit.
+
+## Review outcome
+
+LeanPool PR 1264 added the `C^2` bridge, tightened the public theorem premises,
+and passed the hosted project build and review checks at commit `b6491d51ad`.
+Those source-level changes are backported to this standalone repository; the
+LeanPool registry wrappers remain archive-specific.

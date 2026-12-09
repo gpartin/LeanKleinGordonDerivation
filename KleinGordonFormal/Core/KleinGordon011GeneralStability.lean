@@ -1,4 +1,10 @@
-import KleinGordonFormal.Core.KleinGordon010Certificate
+module
+
+public import KleinGordonFormal.Core.KleinGordon002ScalarTangent
+
+/-! # Uniform stability of the scalar C19 evolution -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -10,6 +16,7 @@ arbitrary real-valued configurations of the exact scalar tangent derived in
 Stage 2.  The constants are computed from the C19 geometry and `chi0`.
 -/
 
+/-- Uniform absolute bound for a real lattice field. -/
 def UniformBound (u : Site → ℝ) (M : ℝ) : Prop :=
   ∀ x, |u x| ≤ M
 
@@ -19,7 +26,7 @@ theorem uniformBound_nonnegative {u : Site → ℝ} {M : ℝ}
 
 private theorem weighted_difference_sum_bound
     (bs : List Bond) (u : Site → ℝ) (x : Site) (M : ℝ)
-    (_hM : 0 ≤ M) (hu : UniformBound u M) :
+    (hu : UniformBound u M) :
     |(bs.map fun b => (b.weight : ℝ) * (u (shift x b) - u x)).sum| ≤
       2 * M * (bs.map fun b => (b.weight : ℝ)).sum := by
   induction bs with
@@ -50,12 +57,14 @@ private theorem weighted_difference_sum_bound
         _ = 2 * M * ((b.weight : ℝ) +
               (bs.map fun d => (d.weight : ℝ)).sum) := by ring
 
+/-- Total directed weight of the reciprocal C19 stencil. -/
 def c19WeightSum : ℝ :=
   (directedBonds.map fun b => (b.weight : ℝ)).sum
 
 theorem c19_weight_sum : c19WeightSum = 24 := by
   norm_num [c19WeightSum, directedBonds, positiveBonds, Bond.reverse]
 
+/-- Global Lipschitz bound for the exact scalar tangent force. -/
 def forceLipschitz : ℝ := square chi0 + 4 * c19WeightSum
 
 theorem force_lipschitz_value : forceLipschitz = 457 := by
@@ -66,13 +75,13 @@ theorem force_lipschitz_nonnegative : 0 ≤ forceLipschitz := by
   norm_num
 
 theorem scalarForce_uniform_bound (u : Site → ℝ) (M : ℝ)
-    (hM : 0 ≤ M) (hu : UniformBound u M) :
+    (hu : UniformBound u M) :
     UniformBound (scalarForce chi0 u) (forceLipschitz * M) := by
   intro x
   let s := (directedBonds.map fun b =>
     (b.weight : ℝ) * (u (shift x b) - u x)).sum
   have hs : |s| ≤ 2 * M * c19WeightSum := by
-    exact weighted_difference_sum_bound directedBonds u x M hM hu
+    exact weighted_difference_sum_bound directedBonds u x M hu
   have hsq : 0 ≤ square chi0 := by
     simpa [square] using mul_self_nonneg chi0
   have hlocal : |-(square chi0) * u x| ≤ square chi0 * M := by
@@ -113,26 +122,34 @@ theorem scalarForce_sub (u v : Site → ℝ) (x : Site) :
   rw [hsum]
   ring
 
+/-- A phase state stores one scalar lattice layer and its staggered velocity. -/
 @[ext] structure ScalarPhase where
+  /-- Scalar field position at the current time layer. -/
   position : Site → ℝ
+  /-- Staggered scalar field velocity. -/
   velocity : Site → ℝ
 
+/-- Componentwise difference of two scalar phase states. -/
 def ScalarPhase.sub (a b : ScalarPhase) : ScalarPhase :=
   ⟨fun x => a.position x - b.position x,
    fun x => a.velocity x - b.velocity x⟩
 
+/-- Common uniform bound for both components of a phase state. -/
 def PhaseBound (s : ScalarPhase) (M : ℝ) : Prop :=
   UniformBound s.position M ∧ UniformBound s.velocity M
 
+/-- Uniform phase-space error bound between two states. -/
 def PhaseErrorBound (a b : ScalarPhase) (M : ℝ) : Prop :=
   PhaseBound (a.sub b) M
 
+/-- Symplectic-Euler scalar phase step with an additive residual force. -/
 def phaseStepForced (dt : ℝ) (residual : Site → ℝ)
     (s : ScalarPhase) : ScalarPhase :=
   let velocity' := fun x => s.velocity x +
     dt * scalarForce chi0 s.position x + dt * residual x
   ⟨fun x => s.position x + dt * velocity' x, velocity'⟩
 
+/-- Unforced exact scalar phase step. -/
 def phaseStep (dt : ℝ) (s : ScalarPhase) : ScalarPhase :=
   phaseStepForced dt (fun _ => 0) s
 
@@ -152,28 +169,27 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
     (hs : PhaseBound s E) (hr : UniformBound residual R) :
     PhaseBound (phaseStepForced dt residual s)
       ((1 + (forceLipschitz + 1) * dt) * E + dt * R) := by
-  have hforce := scalarForce_uniform_bound s.position E hE hs.1
+  have hforce := scalarForce_uniform_bound s.position E hs.1
   have hL := force_lipschitz_nonnegative
+  have hvelocity (x : Site) :
+      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
+        (1 + forceLipschitz * dt) * E + dt * R := by
+    calc
+      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
+          |s.velocity x| + |dt * scalarForce chi0 s.position x| +
+            |dt * residual x| :=
+        (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) (le_refl _))
+      _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
+            dt * |residual x| := by
+        rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
+      _ ≤ E + dt * (forceLipschitz * E) + dt * R :=
+        add_le_add
+          (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
+          (mul_le_mul_of_nonneg_left (hr x) hdt0)
+      _ = (1 + forceLipschitz * dt) * E + dt * R := by ring
   constructor
   · intro x
     simp only [phaseStepForced]
-    have hv :
-        |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-          (1 + forceLipschitz * dt) * E + dt * R := by
-      calc
-        |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-            |s.velocity x| + |dt * scalarForce chi0 s.position x| +
-              |dt * residual x| := by
-                exact (abs_add_le _ _).trans
-                  (add_le_add (abs_add_le _ _) (le_refl _))
-        _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
-              dt * |residual x| := by
-                rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
-        _ ≤ E + dt * (forceLipschitz * E) + dt * R := by
-              exact add_le_add
-                (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
-                (mul_le_mul_of_nonneg_left (hr x) hdt0)
-        _ = (1 + forceLipschitz * dt) * E + dt * R := by ring
     calc
       |s.position x + dt *
           (s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x)| ≤
@@ -185,7 +201,7 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
                       dt * residual x)| := abs_add_le _ _
                 _ = _ := by rw [abs_mul, abs_of_nonneg hdt0]
       _ ≤ E + dt * ((1 + forceLipschitz * dt) * E + dt * R) :=
-        add_le_add (hs.1 x) (mul_le_mul_of_nonneg_left hv hdt0)
+        add_le_add (hs.1 x) (mul_le_mul_of_nonneg_left (hvelocity x) hdt0)
       _ ≤ (1 + (forceLipschitz + 1) * dt) * E + dt * R := by
         rw [show (1 + (forceLipschitz + 1) * dt) * E + dt * R =
             E + dt * ((1 + forceLipschitz * dt) * E + dt * R) +
@@ -195,21 +211,8 @@ theorem phaseStepForced_bound (dt E R : ℝ) (residual : Site → ℝ)
           (add_nonneg (mul_nonneg hL hE) hR))
   · intro x
     simp only [phaseStepForced]
-    calc
-      |s.velocity x + dt * scalarForce chi0 s.position x + dt * residual x| ≤
-          |s.velocity x| + |dt * scalarForce chi0 s.position x| +
-            |dt * residual x| := by
-              exact (abs_add_le _ _).trans
-                (add_le_add (abs_add_le _ _) (le_refl _))
-      _ = |s.velocity x| + dt * |scalarForce chi0 s.position x| +
-            dt * |residual x| := by
-              rw [abs_mul, abs_mul, abs_of_nonneg hdt0]
-      _ ≤ E + dt * (forceLipschitz * E) + dt * R := by
-            exact add_le_add
-              (add_le_add (hs.2 x) (mul_le_mul_of_nonneg_left (hforce x) hdt0))
-              (mul_le_mul_of_nonneg_left (hr x) hdt0)
-      _ ≤ (1 + (forceLipschitz + 1) * dt) * E + dt * R := by
-        nlinarith [mul_nonneg hdt0 hE]
+    apply (hvelocity x).trans
+    nlinarith [mul_nonneg hdt0 hE]
 
 theorem phaseStep_error_bound (dt E R : ℝ) (residual : Site → ℝ)
     (a b : ScalarPhase) (hdt0 : 0 ≤ dt) (hdt1 : dt ≤ 1)
