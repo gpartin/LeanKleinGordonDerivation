@@ -51,7 +51,11 @@ theorem centered_cosine_error (x : ℝ) :
   calc
     _ ≤ 4 * ((|x/2|^3 / 6) * (2 * |x/2|)) := by
       simpa [mul_assoc] using mul_le_mul_of_nonneg_left hm (by norm_num : 0 ≤ (4:ℝ))
-    _ = x^4 / 12 := by rw [abs_div, abs_of_pos (by norm_num : 0 < (2:ℝ))]; rw [show (|x| / 2)^3 / 6 * (2 * (|x| / 2)) = |x|^4 / 48 by ring, pow_abs, abs_of_nonneg (by positivity : 0 ≤ x^4)]; ring
+    _ = x ^ 4 / 12 := by
+      rw [abs_div, abs_of_pos (by norm_num : 0 < (2 : ℝ))]
+      rw [show (|x| / 2) ^ 3 / 6 * (2 * (|x| / 2)) = |x| ^ 4 / 48 by ring,
+        pow_abs, abs_of_nonneg (by positivity : 0 ≤ x ^ 4)]
+      ring
 
 private theorem spatial_list_error (bs : List Bond) (h : ℝ) (k : WaveVector) :
     |4 * (bs.map fun b => (b.weight : ℝ) * (1 - Real.cos (dotSite (scaleWave h k) b.offset))).sum -
@@ -63,7 +67,9 @@ private theorem spatial_list_error (bs : List Bond) (h : ℝ) (k : WaveVector) :
     simp only [List.map_cons, List.sum_cons]
     let q := dotSite k b.offset
     let w : ℝ := b.weight
-    let s := (bs.map fun d => (d.weight : ℝ) * (1 - Real.cos (dotSite (scaleWave h k) d.offset))).sum
+    let s :=
+      (bs.map fun d =>
+        (d.weight : ℝ) * (1 - Real.cos (dotSite (scaleWave h k) d.offset))).sum
     let m := (bs.map fun d => (d.weight : ℝ) * (dotSite k d.offset)^2).sum
     let e := (bs.map fun d => (d.weight : ℝ) * (dotSite k d.offset)^4).sum
     rw [dotSite_scale]
@@ -95,8 +101,8 @@ def limitingEnergySq (k : WaveVector) : ℝ := square chi0 + speedSq * waveNormS
 def timeReadout (dt omega : ℝ) : ℝ := timeSymbol dt omega / dt^2
 
 theorem native_zoom_identity (h dt omega : ℝ) (k : WaveVector) (hdt : dt ≠ 0)
-    (hnative : ∀ phase s, scalarNext chi0 dt (mode (scaleWave h k) (phase + dt*omega))
-      (mode (scaleWave h k) phase) s = mode (scaleWave h k) (phase-dt*omega) s) :
+    (hnative : ∀ phase s, scalarNext chi0 dt (mode (scaleWave h k) (phase + dt * omega))
+      (mode (scaleWave h k) phase) s = mode (scaleWave h k) (phase - dt * omega) s) :
     square chi0 + (timeReadout dt omega - square chi0) / h^2 = refinedEnergySq h k := by
   have hm := (discrete_dispersion_iff chi0 dt omega (scaleWave h k)).mp hnative
   have hpos : square chi0 ≠ 0 := by norm_num [square, chi0]
@@ -131,7 +137,7 @@ theorem temporal_readout_error (dt omega : ℝ) (hdt : dt ≠ 0) :
 /-- Direct long-wave defect in the original lattice coordinates, before
 the fixed-wave-number spectral readout. -/
 theorem native_long_wave_error (h dt omega : ℝ) (k : WaveVector) (hdt : dt ≠ 0)
-    (hnative : timeSymbol dt omega = dt^2 * nativeModeEnergySq chi0 (scaleWave h k)) :
+    (hnative : timeSymbol dt omega = dt ^ 2 * nativeModeEnergySq chi0 (scaleWave h k)) :
     |omega^2 - (square chi0 + h^2 * (speedSq * waveNormSq k))| ≤
       dt^2 * omega^4 / 12 + h^4 * spatialErrorWeight k := by
   have hchi : square chi0 ≠ 0 := by norm_num [square, chi0]

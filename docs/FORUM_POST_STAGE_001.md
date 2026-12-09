@@ -1,35 +1,30 @@
-Deriving the Klein–Gordon equation from the Lattice Field Medium — Stage 1
+Deriving Klein-Gordon and Schrodinger from LFM - Stage 1
 
-We’re releasing a seven-stage Lean derivation of the free Klein–Gordon equation. The target is
+We are beginning a ten-stage Lean derivation from the Paper 45 v40.5 Lattice
+Field Medium action. The two target continuum equations are
 
-(∂ₜ² − c²∇² + m²)φ = 0
+(partial_t^2 - 12 Laplacian + 361) phi = 0
 
-Here φ is the amplitude of a small wave, c is the propagation speed, and m is the rest-frequency parameter in the units used for the derivation. We want to see whether this equation describes the leading long-wavelength behavior of a particular wave branch of the Lattice Field Medium (LFM), and where its coefficients come from.
+and, on the positive-frequency low-momentum envelope,
 
-We start with the canonical c40 framework. Space is modeled as a cubic lattice. Each site i carries two fields, Ψᵢ and χᵢ, each with three complex components. A site interacts with six face neighbors (weight 2) and twelve edge neighbors (weight 1). Together with the center, these make up the C19 neighborhood.
+i partial_t u = -(6/19) Laplacian u.
 
-The framework constants are χ₀ = 19, κ = 1/63, and B = χ₀/κ = 1197. B is the inertia coefficient for χ. Define ρΨ(i) = ‖Ψᵢ‖², ρχ(i) = ‖χᵢ‖², and Wᵢ = χᵢ ∧ Ψᵢ. W is the exterior product of the two fields, computed at each site.
+Stage 1 fixes the starting point. Each cubic-lattice site carries complex
+three-component Psi and chi fields. The constants are chi0 = 19, B = 1, and
+kappa = 19. Six face neighbors have weight 2 and twelve edge neighbors have
+weight 1. Both orientations of all 18 bonds are included.
 
-The action is L = T − U, with
+The kinetic energy gives Psi and chi equal unit weight. The potential contains
+the sixth-power chi-density well, the mixed chi/Psi density term, the Psi
+self-energy, the directed C19 area term built from W = chi cross Psi,
+and a direct full-vector C19 chi spring. This is the v40.5 action, not the
+former c40 quartic action.
 
-T = Σᵢ [½‖Ψ̇ᵢ‖² + (B/2)‖χ̇ᵢ‖²]
+Lean verifies the C19 bond geometry, derives the real-coordinate site
+variation including both endpoints of every directed bond, and proves that
+the uniform state Psi = 0 and chi = (19,0,0) remains fixed under the full
+synchronous centered update.
 
-U = U_local + U_bond
-U_local = Σᵢ [¼(ρχ(i) − χ₀²)² + ½ρχ(i)ρΨ(i) + ¼ρΨ(i)²]
-U_bond = Σᵢ Σₙ [wₙ/(2χ₀²)] ‖Wᵢ₊ₙ − Wᵢ‖²
-
-The inner sum runs over the 18 directed neighbor offsets. Varying the same potential over the real and imaginary components gives the two governing equations.
-
-Ψ̈ᵢ = −∇_{Ψᵢ} U
-Bχ̈ᵢ = −∇_{χᵢ} U
-
-The lattice advances both fields together. For either field q, the update is
-
-qᵢⁿ⁺¹ = 2qᵢⁿ − qᵢⁿ⁻¹ + Δt² aᵢ(qⁿ)
-
-Stage 1 checks this starting point in Lean. It verifies the neighbor list and the action’s site variations, including the incoming and outgoing bonds. It then proves that the uniform configuration Ψᵢ = 0 and χᵢ = (19, 0, 0) stays fixed under both governing equations. What happens when we put a small disturbance into that verified background?
-
-In Stage 2 we’ll calculate that response. Later stages will track the lattice and timestep corrections and explain the long-wavelength readout used to reach the target equation.
-
-The Stage 1 code and build instructions are public at
+Stage 2 will derive the response of a transverse Psi disturbance from this
+same action. The code and replay instructions are at
 https://github.com/gpartin/LeanKleinGordonDerivation

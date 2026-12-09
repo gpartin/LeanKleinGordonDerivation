@@ -10,25 +10,28 @@ def polarizedMode (k : WaveVector) (phase : ℝ) : Field ℝ :=
   fun s => polarization (mode k phase s, mode k (phase - Real.pi / 2) s)
 
 theorem exact_reciprocal_wave (dt omega : ℝ) (k : WaveVector) (phase : ℝ)
-    (h : timeSymbol dt omega = dt^2 * nativeModeEnergySq chi0 k) :
+    (h : timeSymbol dt omega = dt ^ 2 * nativeModeEnergySq chi0 k) :
     tangentUpdate (fun _ => vacuumCell chi0) dt
-      (polarizedMode k (phase + dt*omega)) (polarizedMode k phase)
-      (polarizedMode k (phase - dt*omega)) := by
+      (polarizedMode k (phase + dt * omega)) (polarizedMode k phase)
+      (polarizedMode k (phase - dt * omega)) := by
   have hmode := (discrete_dispersion_iff chi0 dt omega k).mpr h
   let p : Site → ℝ × ℝ := fun s =>
-    (mode k (phase + dt*omega) s, mode k ((phase - Real.pi/2) + dt*omega) s)
-  let q : Site → ℝ × ℝ := fun s => (mode k phase s, mode k (phase - Real.pi/2) s)
+    (mode k (phase + dt * omega) s,
+      mode k ((phase - Real.pi / 2) + dt * omega) s)
+  let q : Site → ℝ × ℝ := fun s => (mode k phase s, mode k (phase - Real.pi / 2) s)
   have hu := scalar_native_update chi0 dt p q
-  have hp : polarization ∘ p = polarizedMode k (phase + dt*omega) := by
+  have hp : polarization ∘ p = polarizedMode k (phase + dt * omega) := by
     funext s
     simp only [p, Function.comp_apply, polarizedMode]
-    rw [show phase - Real.pi/2 + dt*omega = phase + dt*omega - Real.pi/2 by ring]
+    rw [show phase - Real.pi / 2 + dt * omega =
+      phase + dt * omega - Real.pi / 2 by ring]
   have hq : polarization ∘ q = polarizedMode k phase := rfl
   rw [hp, hq] at hu
   convert hu using 1
   funext s
   simp only [polarizedMode, p, q, hmode]
-  rw [show phase - Real.pi/2 - dt*omega = phase - dt*omega - Real.pi/2 by ring]
+  rw [show phase - Real.pi / 2 - dt * omega =
+    phase - dt * omega - Real.pi / 2 by ring]
 
 def sampledSignedOmega (h : ℝ) (k : WaveVector) (positive : Bool) : ℝ :=
   if positive then sampledOmega h k else -sampledOmega h k
@@ -36,19 +39,21 @@ def sampledSignedOmega (h : ℝ) (k : WaveVector) (positive : Bool) : ℝ :=
 theorem sampled_reciprocal_wave (h : ℝ) (k : WaveVector) (positive : Bool)
     (phase : ℝ) (hh : h ≠ 0) :
     tangentUpdate (fun _ => vacuumCell chi0) (sampleStep h k)
-      (polarizedMode (scaleWave h k) (phase + sampleStep h k * sampledSignedOmega h k positive))
+      (polarizedMode (scaleWave h k)
+        (phase + sampleStep h k * sampledSignedOmega h k positive))
       (polarizedMode (scaleWave h k) phase)
-      (polarizedMode (scaleWave h k) (phase - sampleStep h k * sampledSignedOmega h k positive)) := by
+      (polarizedMode (scaleWave h k)
+        (phase - sampleStep h k * sampledSignedOmega h k positive)) := by
   apply exact_reciprocal_wave
   have he := sampled_modes_exact h k hh
   cases positive
   · exact (discrete_dispersion_iff ..).mp he.2
   · exact (discrete_dispersion_iff ..).mp he.1
 
-structure C40KleinGordonCertificate : Prop where
+structure V405KleinGordonCertificate : Prop where
   c19 : directedBonds.length = 18 ∧ directedBonds.Nodup ∧
     (∀ b ∈ directedBonds, b.reverse ∈ directedBonds)
-  inertia : chiInertia = 1197
+  inertia : chiInertia = 1
   kineticPairing : ∀ v test,
     (kinetic (TrivSqZeroExt.inlHom ℝ ℝ) (jetCell v test)).snd = cellPairing v test
   variation : ∀ q x test, HasDerivAt
@@ -82,7 +87,7 @@ structure C40KleinGordonCertificate : Prop where
       speedSq * laplacian (wavesWith formalMasslessFrequency ms) t x y z = 0
   zeroChi : ∀ k, nativeModeEnergySq 0 k = 0
 
-theorem c40_yields_klein_gordon : C40KleinGordonCertificate :=
+theorem v405_yields_klein_gordon : V405KleinGordonCertificate :=
   { c19 := c19_geometry
     inertia := chi_inertia_native
     kineticPairing := kinetic_pairing_from_action

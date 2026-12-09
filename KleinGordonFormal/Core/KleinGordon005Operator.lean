@@ -98,7 +98,7 @@ theorem second_affine_cos_sum (ms : List α) (A a b : α → ℝ) (x : ℝ) :
 private theorem second_wave_slice (ms : List ModeSpec) (a b : ModeSpec → ℝ)
     (slice : ℝ → ℝ) (s : ℝ)
     (h : ∀ q, slice q =
-      (ms.map fun m => m.amplitude * Real.cos (a m + b m*q)).sum) :
+      (ms.map fun m => m.amplitude * Real.cos (a m + b m * q)).sum) :
     second slice s =
       (ms.map fun m => -(b m)^2 * (m.amplitude * Real.cos (a m + b m*s))).sum := by
   rw [funext h]
@@ -157,7 +157,7 @@ private theorem wave_sum_z (freq : ModeSpec → ℝ) (ms : List ModeSpec) (t x y
     simp only [wavesWith, modeWith, waveAt, h]
 
 theorem wave_operator_of_dispersion (freq : ModeSpec → ℝ) (massSq : ℝ)
-    (h : ∀ m, (freq m)^2 = massSq + speedSq * waveNormSq m.k)
+    (h : ∀ m, (freq m) ^ 2 = massSq + speedSq * waveNormSq m.k)
     (ms : List ModeSpec) (t x y z : ℝ) :
     kgOperator speedSq massSq (wavesWith freq ms) t x y z = 0 := by
   unfold kgOperator laplacian

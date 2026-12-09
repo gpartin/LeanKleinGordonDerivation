@@ -1,41 +1,115 @@
 # Claim boundary
 
-This repository proves a scoped linearized and normalized continuum statement.
-Starting from the stated two-field C19 action, it derives the site variation,
-linearizes about the uniform `Psi = 0`, `chi = (19,0,0)` background, selects one
-transverse `Psi` polarization, and proves its exact centered-update plane-wave
-dispersion. It derives the isotropic C19 second moment `12`, explicit spatial
-and temporal error bounds, and a normalized long-wave spectral readout that
-converges to
+This repository proves a scoped linearized continuum hierarchy from the Paper
+45 v40.5 action. It does not import the former c40 action or its certificates
+as premises.
+
+## Discrete substrate layer
+
+Each lattice site stores and evolves complex three-component `Psi` and `chi`
+fields. The formalized root has `chi0 = 19`, `B = 1`, `kappa = 19`, unit
+kinetic weights, the sixth-power chi-density well, mixed and Psi self-energy,
+the directed C19 exterior-area energy, the direct full-vector C19 chi spring,
+and a synchronous centered update.
+
+Lean derives the sitewise incident-potential variation and linearizes it about the uniform
+`Psi = 0`, `chi = (19,0,0)` background. It selects one transverse `Psi`
+polarization and proves that its first-order `chi` acceleration vanishes. The
+direct chi spring also contributes zero to this pure-Psi tangent. The exact
+centered lattice modes and their dispersion are then proved.
+
+## Continuum Klein-Gordon readout
+
+For the selected branch, the C19 second moment is `12`. Spatial and temporal
+errors are bounded explicitly. The normalized long-wave squared-frequency
+readout converges to
 
 ```text
-omega_readout^2 = 361 + 12 |k|^2.
+omega_KG^2 = 361 + 12 |k|^2.
 ```
 
-Finite sums of continuum plane waves constructed from that limiting readout
-are then proved to satisfy
+Finite sums reconstructed from those limiting frequencies are proved to obey
 
 ```text
 (partial_t^2 - 12 Laplacian + 361) phi = 0.
 ```
 
-The normalization is part of the theorem, not an unmentioned identity: it
-subtracts the native onsite rest contribution from the squared-frequency
-symbol, divides the remaining long-wave shift by the squared lattice spacing,
-and restores the rest contribution. The proof does **not** identify the
-unscaled native phase frequency with the continuum readout frequency. It also
-does not yet prove convergence of arbitrary native trajectories or a complete
-space-time interpolation theorem.
+The normalization is part of the theorem. It subtracts the native onsite rest
+contribution, divides the remaining long-wave squared-frequency shift by the
+squared lattice scale, and restores the rest contribution. The unscaled
+native phase frequency is not identified with this continuum readout.
 
-The release does not prove any of the following:
+## Nonrelativistic Schrodinger readout
 
-- that every nonlinear solution of the native action obeys Klein–Gordon;
-- completeness for arbitrary continuum initial data or infinite Fourier sums;
-- a physical particle, quantum measurement rule, or experimental model;
-- a native propagating massless branch at `chi = 0` (the native selected
-  tangent force vanishes there); or
-- that the LFM interpretation is a model of nature.
+Lean next selects the positive-frequency Klein-Gordon branch derived above,
+removes its rest frequency `chi0`, and scales wave number by `h` while scaling
+the envelope frequency by `1/h^2`. It proves the exact decomposition into the
+Schrodinger symbol plus a remainder and bounds that remainder by
 
-Stage 6's massless wave equation is a formal continuum corollary of the
-operator algebra and is deliberately reported separately from the native
-zero-`chi` result.
+```text
+q^2 / (8 chi0^3),
+```
+
+where `q = 12 |k|^2` before the low-momentum scaling. The scaled symbol tends
+to `q/(2 chi0)`. Therefore the coefficient is derived as
+
+```text
+12 / (2 * 19) = 6/19.
+```
+
+Finite mode sums converge pointwise to complex waves that Lean proves satisfy
+
+```text
+i partial_t u = -(6/19) Laplacian u.
+```
+
+No independent mass shell or Schrodinger dispersion is supplied as an input.
+The operator variables are the corresponding slow coordinates
+`X = h x_native` and `T = h^2 t_native`; the theorem does not identify them
+with unscaled lattice coordinates.
+
+## General long-wave evolution theorem
+
+Stages 11-14 establish a separate time-domain result for the exact native
+linear scalar recurrence. Stage 11 proves arbitrary-state stability. Stage 12
+iterates that bound. Stage 13 derives consistency from Taylor's theorem for
+arbitrary smooth time traces and bond-direction traces, and Stage 14
+constructs the native phase evolution and proves convergence.
+
+For a smooth standard Klein-Gordon reference family, Lean requires the local
+chain-rule relation between each C19 directional second derivative and the
+Cartesian Hessian. It proves from the C19 weights that all mixed Hessian terms
+cancel and the remaining trace coefficient is exactly `12`. If `Mt` uniformly
+bounds fourth time derivatives and `Ms` uniformly bounds fourth derivatives
+along the positive C19 bonds, the finite-time phase error is bounded by
+
+```text
+exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
+```
+
+Consequently, on each fixed finite time horizon, the constructed native
+evolution converges sitewise in position and staggered velocity whenever
+`dt`, `E0`, and `Ms` tend to zero. This theorem has no Fourier or plane-wave
+hypothesis. It is a long-wave smooth-reference result in native coordinates;
+it is not a fixed-physical-scale interpolation theorem and is logically
+separate from the normalized spectral readout above.
+
+## What is not proved
+
+The release does not prove:
+
+- convergence from every bounded or finite-energy lattice initial datum, or a
+  complete fixed-physical-scale spatial interpolation theorem;
+- convergence of arbitrary nonlinear v40.5 trajectories;
+- an independent reproof of the canonical finite-periodic global-action
+  equivalence (this repository encodes and differentiates the corresponding
+  local incident star on `Z^3`);
+- that every branch of the v40.5 action obeys either continuum equation;
+- a native propagating massless sector (Stage 6 is only a formal continuum
+  operator control, and the zero-chi selected tangent has no spatial coupling);
+- a physical particle, quantum measurement rule, Hilbert-space quantization,
+  interaction potential, SI calibration, or experimental prediction; or
+- that v40.5 is a universal master equation or a model of nature.
+
+The lattice coordinates and time used here are external mathematical
+coordinates. No internal wave-clock or wave-ruler identification is claimed.

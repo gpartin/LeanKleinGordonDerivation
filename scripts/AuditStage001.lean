@@ -6,7 +6,7 @@ example : directedBonds.length = 18 ∧ directedBonds.Nodup ∧
     (∀ b ∈ directedBonds, b.reverse ∈ directedBonds) :=
   c19_geometry
 
-example : chiInertia = 1197 :=
+example : chiInertia = 1 :=
   chi_inertia_native
 
 example (dt : ℝ) :

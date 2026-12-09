@@ -1,8 +1,8 @@
 Deriving the Klein–Gordon equation from the Lattice Field Medium — Stage 2
 
-Stage 1 verified that the c40 lattice has a steady background with Ψ = 0 and χ = (19, 0, 0) at every site. In Stage 2, we ask how that lattice responds to a small disturbance in Ψ.
+Stage 1 verified that the Paper 45 v40.5 lattice has a steady background with Ψ = 0 and χ = (19, 0, 0) at every site. In Stage 2, we ask how that lattice responds to a small disturbance in Ψ.
 
-We choose the disturbance to point in an internal direction perpendicular to the background χ. Lean differentiates the same c40 action from Stage 1 and checks the response in both fields. At first order, the disturbance stays in the selected Ψ direction and produces zero acceleration in χ. That is what lets us describe this branch with one complex wave amplitude u at each site.
+We choose the disturbance to point in an internal direction perpendicular to the background χ. Lean differentiates the same v40.5 action from Stage 1 and checks the response in both fields. It also verifies that the new direct χ spring contributes zero to this pure transverse Ψ tangent. At first order, the disturbance stays in the selected Ψ direction and produces zero acceleration in χ. That is what lets us describe this branch with one complex wave amplitude u at each site.
 
 For either the real or imaginary part of u, the lattice acceleration is
 

@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -34,9 +34,10 @@ def cmul [Ring R] (z w : R × R) : R × R :=
 
 def csub [Sub R] (z w : R × R) : R × R := (z.1 - w.1, z.2 - w.2)
 
-def wedge [Ring R] (u v : C3 R) : C3 R :=
-  ⟨csub (cmul u.a v.b) (cmul u.b v.a), csub (cmul u.a v.c) (cmul u.c v.a),
-    csub (cmul u.b v.c) (cmul u.c v.b)⟩
+def cross [Ring R] (u v : C3 R) : C3 R :=
+  ⟨csub (cmul u.b v.c) (cmul u.c v.b),
+    csub (cmul u.c v.a) (cmul u.a v.c),
+    csub (cmul u.a v.b) (cmul u.b v.a)⟩
 
 abbrev Site := ℤ × ℤ × ℤ
 
@@ -60,7 +61,9 @@ def shift (x : Site) (b : Bond) : Site :=
 
 def chi0 : ℝ := 19
 
-def kappa : ℝ := 1 / 63
+/-! Paper 45 v40.5 uses the geometrically normalized unit chi inertia.
+The relation `B * kappa = chi0` therefore gives `kappa = 19` and `B = 1`. -/
+def kappa : ℝ := 19
 
 def chiInertia : ℝ := chi0 / kappa
 
@@ -82,7 +85,7 @@ def polarization (z : ℝ × ℝ) : Cell ℝ :=
 def cellPairing (u v : Cell ℝ) : ℝ :=
   let pairing := fun (x y : C3 ℝ) =>
     x.a.1*y.a.1 + x.a.2*y.a.2 + x.b.1*y.b.1 + x.b.2*y.b.2 + x.c.1*y.c.1 + x.c.2*y.c.2
-  pairing u.psi v.psi + chiInertia * pairing u.chi v.chi
+  pairing u.psi v.psi + pairing u.chi v.chi
 
 end
 end KleinGordonFormal
