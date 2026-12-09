@@ -1,0 +1,695 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[letterpaper,margin=0.88in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{listings}
+
+\definecolor{linkblue}{RGB}{20,72,125}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={A Lean Verified Derivation of Klein-Gordon and Schrodinger Limits from a Two Field C19 Lattice Action},
+  pdfauthor={Greg D. Partin},
+  pdfsubject={Formal mathematical physics, lattice field theory, and continuum limits},
+  pdfkeywords={Lean 4, Klein-Gordon equation, Schrodinger equation, lattice field theory, C19 geometry, continuum limit}
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{Lean verified C19 continuum limits}
+\rhead{G. D. Partin}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0.25em}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.2em,topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.25em,topsep=0.3em}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\PsiF}{\Psi}
+\newcommand{\chiF}{\chi}
+\newcommand{\dt}{\Delta t}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\order}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\Lean}{\textsc{Lean}}
+
+\lstdefinestyle{leanstyle}{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!2},
+  columns=fullflexible,
+  breaklines=true,
+  xleftmargin=0.4em,
+  xrightmargin=0.4em,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+
+\title{\textbf{A Lean Verified Derivation of Klein--Gordon and Schr\"odinger Limits from a Two Field C19 Lattice Action}}
+\author{Greg D. Partin\\
+\small LFM Research, Los Angeles, California, USA\\
+\small ORCID: \href{https://orcid.org/0009-0004-0327-6528}{0009-0004-0327-6528}}
+\date{December 9, 2026\\[0.35em]
+\small Research preprint based on repository commit \texttt{40d5a30ae9b36758a24c95083e76e29817f35fd3}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a fourteen-stage machine-checked derivation of scoped Klein--Gordon and nonrelativistic Schr\"odinger continuum readouts from the Paper 45 v40.5 two-field C19 lattice action. The formal chain starts from one reciprocal action for native complex three-component fields $\Psi_i$ and $\chi_i$, with unit kinetic weights, a sixth-power $\chi$-density well, a directed exterior-area coupling, and a full-vector C19 $\chi$ spring. Lean computes the selected transverse tangent about the stationary uniform vacuum, derives its exact finite-lattice centered-time dispersion, proves the weighted C19 coefficient $12$, and controls the spatial and temporal defects. An explicitly normalized long-wavelength phase readout yields
+\[
+  (\partial_t^2-12\nabla^2+361)\phi=0.
+\]
+Selecting its positive-frequency branch, removing the rest phase, and applying a stated parabolic scaling yields
+\[
+  \ii\partial_Tu=-\frac{6}{19}\nabla_X^2u,
+\]
+with an exact symbol decomposition and a proved remainder bound. Beyond finite mode sums, Lean proves arbitrary-state stability, Taylor-derived C19 consistency, and sitewise finite-time convergence in position and staggered velocity for constructed native evolutions near smooth, non-plane-wave Klein--Gordon reference families. The error is bounded by
+\[
+  e^{458T}\left[E_0+T\left(\frac{M_t\dt^2}{12}+2M_s\right)\right].
+\]
+The result is a scoped linear long-wave theorem. It does not prove convergence of arbitrary nonlinear v40.5 trajectories, a physical particle, quantization, SI calibration, or that the framework models nature.
+\end{abstract}
+
+\noindent\textbf{Reproducibility.}
+The formal source is available in the \href{https://github.com/gpartin/LeanKleinGordonDerivation}{public GitHub repository}. The spectral certificate is \path{v405_yields_klein_gordon_and_schrodinger}; the general evolution theorems include \path{smooth_standard_KG_general_convergence} and \path{smooth_standard_KG_family_converges}. The cited commit passed the complete release verifier and its kernel axiom audit.
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+Klein--Gordon and Schr\"odinger equations are usually introduced as continuum laws. A separate mathematical question is whether they can be obtained as controlled readouts of a specified discrete action rather than inserted as target evolution equations. This paper answers that question for one selected linearized branch of the Paper 45 v40.5 C19 lattice action.
+
+At every cubic-lattice site the native model stores two fields,
+\begin{equation}
+  \PsiF_i,\chiF_i\in\C^3.
+\end{equation}
+The formal route is
+\begin{equation}
+\begin{aligned}
+\text{v40.5 action}
+&\longrightarrow \text{stationary uniform vacuum}
+\longrightarrow \text{selected transverse tangent}\\
+&\longrightarrow \text{exact C19 centered dispersion}
+\longrightarrow \text{normalized Klein--Gordon readout}\\
+&\longrightarrow \text{positive-frequency rest envelope}
+\longrightarrow \text{free Schr\"odinger readout},
+\end{aligned}
+\label{eq:proof-route}
+\end{equation}
+followed by an independent time-domain stability and consistency chain that extends the Klein--Gordon result beyond finite Fourier sums.
+
+The distinction between the discrete phase and the normalized continuum readout is essential. For native wave number $hk$, the unscaled lattice squared frequency tends to the rest gap $361$ as $h\to0$. The Klein--Gordon spatial term appears after subtracting that rest contribution, dividing the long-wave shift by $h^2$, and restoring the rest contribution. Likewise, the Schr\"odinger variables are the slow coordinates $X=h x_{\mathrm{native}}$ and $T=h^2t_{\mathrm{native}}$. These transformations are part of the proved statements, not optional interpretations.
+
+\subsection{Contributions}
+
+The verified chain establishes the following.
+\begin{enumerate}
+  \item The root formalization records the Paper 45 v40.5 action, its directed C19 local incident-star variation, unit inertial pairing, and a stationary uniform vacuum.
+  \item The selected transverse scalar tangent and its first-order decoupling from $\chi$ are derived from that variation.
+  \item The exact finite-lattice, finite-timestep dispersion relation is proved for both frequency signs.
+  \item The weighted C19 second moment gives the isotropic coefficient $12$, with explicit spatial and centered-time error bounds.
+  \item Finite sums of the normalized limiting modes are proved to satisfy the three-dimensional Klein--Gordon equation.
+  \item The positive-frequency rest-envelope symbol is decomposed exactly into its Schr\"odinger term and a bounded remainder; the coefficient $6/19$ is derived as $12/(2\cdot19)$.
+  \item Finite complex mode sums are proved to satisfy the free Schr\"odinger equation and to arise as pointwise limits of the scaled rest envelopes.
+  \item A separate non-modal proof establishes arbitrary-state stability, Taylor consistency, C19 isotropy from joint spatial $C^2$ regularity, and finite-time convergence for smooth non-plane-wave reference families.
+  \item Fourteen stage audits and a publication audit reject unfinished proofs and dependencies on nonstandard axioms.
+\end{enumerate}
+
+\section{Native v40.5 lattice framework}
+
+\subsection{Fields, geometry, and constants}
+
+Let $i\in\Z^3$ label a lattice site. Define
+\begin{equation}
+  \rho_{\Psi,i}=\PsiF_i^\dagger\PsiF_i,
+  \qquad
+  \rho_{\chi,i}=\chiF_i^\dagger\chiF_i,
+  \qquad
+  W_i=\chiF_i\times\PsiF_i.
+\label{eq:composites}
+\end{equation}
+The C19 neighborhood has six face offsets of relative weight $2$ and twelve edge offsets of relative weight $1$. Both orientations occur in the directed bond list. The native constants used by this derivation are
+\begin{equation}
+  \chi_0=19,
+  \qquad
+  \kappa=19,
+  \qquad
+  B=\frac{\chi_0}{\kappa}=1.
+\label{eq:constants}
+\end{equation}
+These are inputs of the named v40.5 framework. The present repository does not independently derive $\chi_0=19$ from nature.
+
+\subsection{Reciprocal action}
+
+The action is
+\begin{equation}
+  L=T-U,
+\end{equation}
+with
+\begin{equation}
+  T=\frac12\sum_i\norm{\dot\PsiF_i}^2
+  +\frac12\sum_i\norm{\dot\chiF_i}^2,
+\label{eq:kinetic}
+\end{equation}
+and
+\begin{equation}
+  U=U_{\mathrm{local}}+U_{\mathrm{area}}+U_{\mathrm{spring}},
+\end{equation}
+where
+\begin{equation}
+  U_{\mathrm{local}}=
+  \sum_i\left[
+  \frac{(\rho_{\chi,i}-\chi_0^2)^6}{4\chi_0^8}
+  +\frac12\rho_{\chi,i}\rho_{\Psi,i}
+  +\frac14\rho_{\Psi,i}^2
+  \right],
+\label{eq:ulocal}
+\end{equation}
+\begin{equation}
+  U_{\mathrm{area}}=
+  \sum_i\sum_{n\in C19}
+  \frac{w_n}{2\chi_0^2}\norm{W_{i+n}-W_i}^2,
+\label{eq:uarea}
+\end{equation}
+and
+\begin{equation}
+  U_{\mathrm{spring}}=
+  \sum_i\sum_{n\in C19}
+  \frac{w_n}{2}\norm{\chiF_{i+n}-\chiF_i}^2.
+\label{eq:uspring}
+\end{equation}
+All native accelerations are reciprocal variations of this one action. The compact equation families are
+\begin{equation}
+  \ddot\PsiF_i=-\frac{\delta U}{\delta\PsiF_i^\dagger},
+  \qquad
+  \ddot\chiF_i=-\frac{\delta U}{\delta\chiF_i^\dagger}.
+\label{eq:native-variation}
+\end{equation}
+Lean implements and differentiates the real and imaginary coordinates of the local incident star, including every outgoing and incoming directed area and spring bond. It does not assume a complex derivative convention as an extra premise.
+
+The synchronous centered update is
+\begin{equation}
+  q_i^{m+1}=2q_i^m-q_i^{m-1}+\dt^2a_i(q^m),
+  \qquad q=(\PsiF,\chiF),
+\label{eq:centered}
+\end{equation}
+with all accelerations evaluated from the same committed layer before either next layer is committed.
+
+\subsection{Stationary background and exact scope}
+
+The selected background is
+\begin{equation}
+  \PsiF_i=0,
+  \qquad
+  \chiF_i=(\chi_0,0,0)=(19,0,0).
+\label{eq:vacuum}
+\end{equation}
+The formalization proves that Eq.~\eqref{eq:vacuum} remains fixed under the complete centered update. The sixth-power density well and direct $\chi$ spring remain present in the root action; their first-order contribution vanishes on the pure transverse $\Psi$ branch used below.
+
+The repository formalizes the translation-invariant local incident star on $\Z^3$. It does not repeat the separate finite-periodic global-sum equivalence theorem maintained by the framework authority.
+
+\section{Action-derived transverse tangent}
+
+Take one complex component of $\PsiF$ orthogonal to the background direction in Eq.~\eqref{eq:vacuum}, and denote either real scalar component by $u_i$. Lean derives the first-order acceleration
+\begin{equation}
+  a_i=-\chi_0^2u_i
+  +2\sum_{n\in C19}w_n(u_{i+n}-u_i).
+\label{eq:scalar-force}
+\end{equation}
+With $\chi_0=19$,
+\begin{equation}
+  a_i=-361u_i
+  +2\sum_{n\in C19}w_n(u_{i+n}-u_i).
+\end{equation}
+The rest gap comes from the mixed local energy $\rho_\chi\rho_\Psi/2$. The factor $2$ in the spatial term is the combined incoming and outgoing directed-bond contribution. On this branch the first-order $\chi$ acceleration is zero, and the direct $\chi$ spring contributes no mixed $\Psi$ coefficient. These vanishings are proved specializations of the root variation rather than deleted action terms.
+
+Substitution into Eq.~\eqref{eq:centered} gives
+\begin{equation}
+  u_i^{m+1}-2u_i^m+u_i^{m-1}
+  =\dt^2\left[-361u_i^m
+  +2\sum_{n\in C19}w_n(u_{i+n}^m-u_i^m)\right].
+\label{eq:scalar-recurrence}
+\end{equation}
+
+\section{Exact lattice dispersion}
+
+Choose one displacement $b$ from each of the nine opposite C19 pairs and define
+\begin{equation}
+  \mathcal S(k)=4\sum_{b\in C19_+}w_b\,[1-\cos(k\cdot b)].
+\label{eq:spatial-symbol}
+\end{equation}
+For a real mode
+\begin{equation}
+  u_i^m=\cos(\theta+k\cdot i-m\dt\,\omega),
+\end{equation}
+Lean proves that Eq.~\eqref{eq:scalar-recurrence} holds if and only if
+\begin{equation}
+  2[1-\cos(\omega\dt)]
+  =\dt^2[361+\mathcal S(k)].
+\label{eq:exact-dispersion}
+\end{equation}
+For $E^2=361+\mathcal S(k)$, $\dt>0$, and $\dt\sqrt{E^2}\le2$, both principal signed solutions are
+\begin{equation}
+  \omega_\pm=\pm\frac{2}{\dt}
+  \arcsin\!\left(\frac{\dt\sqrt{E^2}}{2}\right).
+\label{eq:resolved-frequency}
+\end{equation}
+Thus the centered-time dispersion and its stability range are exact finite-lattice statements before any continuum limit is taken.
+
+\section{Normalized Klein--Gordon limit}
+
+\subsection{C19 second moment and errors}
+
+Fix a continuum wave vector $k$ and sample the same recurrence at lattice wave vector $hk$. The weighted C19 second moment is isotropic and gives
+\begin{equation}
+  \mathcal S(hk)=12h^2\abs{k}^2+\order{h^4}.
+\label{eq:c19-second-moment}
+\end{equation}
+More precisely, with
+\begin{equation}
+  C(k)=\sum_{b\in C19_+}\frac{w_b}{6}(k\cdot b)^4,
+\end{equation}
+the spatial defect is bounded by $h^4C(k)$. The centered-time defect satisfies
+\begin{equation}
+  \abs{\omega^2-\frac{2[1-\cos(\omega\dt)]}{\dt^2}}
+  \le\frac{\dt^2\omega^4}{12}.
+\label{eq:time-defect}
+\end{equation}
+Combining the two controls yields the documented native-mode estimate
+\begin{equation}
+  \abs{\omega^2-(361+12h^2\abs{k}^2)}
+  \le\frac{\dt^2\omega^4}{12}+h^4C(k).
+\label{eq:combined-spectral-error}
+\end{equation}
+
+\subsection{The required normalization}
+
+Let
+\begin{equation}
+  D(h)=\frac{2[1-\cos(\omega\dt)]}{\dt^2}.
+\end{equation}
+On the exact native mode, $D(h)=361+\mathcal S(hk)$ and hence $D(h)\to361$. The proved continuum phase readout is instead
+\begin{equation}
+  \Omega(h)^2=361+\frac{D(h)-361}{h^2}.
+\label{eq:normalized-readout}
+\end{equation}
+Lean proves
+\begin{equation}
+  \Omega(h)^2\longrightarrow361+12\abs{k}^2,
+  \qquad h\to0,
+\label{eq:kg-dispersion}
+\end{equation}
+with normalized spatial error bounded by $h^2C(k)$. This is not a claim that the unscaled native phase frequency has the limit on the right side of Eq.~\eqref{eq:kg-dispersion}.
+
+\subsection{Operator identity}
+
+For finite sums of modes reconstructed with the limiting frequency in Eq.~\eqref{eq:kg-dispersion}, Lean differentiates the resulting functions and proves
+\begin{equation}
+  (\partial_t^2-12\nabla^2+361)\phi=0,
+\label{eq:kg}
+\end{equation}
+where
+\begin{equation}
+  \nabla^2=\partial_x^2+\partial_y^2+\partial_z^2.
+\end{equation}
+The equation applies separately to the real and imaginary parts of the selected complex scalar amplitude. The coefficient $361=19^2$ is the squared tangent rest gap, while $12$ is the derived weighted C19 second moment. Neither is inserted as an independent Klein--Gordon parameter.
+
+\subsection{Formal mass-zero control}
+
+Setting the continuum mass coefficient in Eq.~\eqref{eq:kg} to zero gives the formal operator
+\begin{equation}
+  \partial_t^2\phi-12\nabla^2\phi=0.
+\label{eq:formal-massless}
+\end{equation}
+Lean checks this mathematical specialization. It separately checks the native tangent at $\chi=0$, where both the local gap and the spatial coefficient vanish, leaving
+\begin{equation}
+  u_i^{m+1}=2u_i^m-u_i^{m-1}.
+\end{equation}
+Therefore Eq.~\eqref{eq:formal-massless} is not evidence for a propagating native massless sector on this selected zero-$\chi$ branch. The control is not used in the Schr\"odinger derivation.
+
+\section{Positive-frequency Schr\"odinger limit}
+
+\subsection{Exact rest-envelope decomposition}
+
+Select the positive-frequency branch of Eq.~\eqref{eq:kg-dispersion}. For
+\begin{equation}
+  q=12\abs{k}^2\ge0,
+\end{equation}
+Lean proves the exact identity
+\begin{equation}
+\begin{aligned}
+\sqrt{19^2+q}-19
+={}&\frac{q}{2\cdot19}\\
+&-\frac{q^2}
+{2\cdot19\,[\sqrt{19^2+q}+19]^2}.
+\end{aligned}
+\label{eq:rest-envelope-split}
+\end{equation}
+The magnitude of the second term is bounded by
+\begin{equation}
+  \abs{R(q)}\le\frac{q^2}{8\cdot19^3}.
+\label{eq:sch-remainder}
+\end{equation}
+No independent nonrelativistic mass shell is assumed.
+
+\subsection{Parabolic slow coordinates}
+
+Replace $k$ by $hk$ and divide the rest-envelope frequency by $h^2$. Equivalently, introduce the slow coordinates
+\begin{equation}
+  X=h x_{\mathrm{native}},
+  \qquad
+  T=h^2t_{\mathrm{native}}.
+\label{eq:slow-coordinates}
+\end{equation}
+The scaled remainder in Eq.~\eqref{eq:rest-envelope-split} tends to zero, and the limiting envelope symbol is
+\begin{equation}
+  \frac{12\abs{k}^2}{2\cdot19}
+  =\frac{6}{19}\abs{k}^2.
+\label{eq:sch-symbol}
+\end{equation}
+For finite complex mode sums, Lean proves pointwise convergence to $u(T,X)$ and the differential identity
+\begin{equation}
+  \ii\partial_Tu+\frac6{19}\nabla_X^2u=0,
+\end{equation}
+or equivalently
+\begin{equation}
+  \ii\partial_Tu=-\frac6{19}\nabla_X^2u.
+\label{eq:schrodinger}
+\end{equation}
+The coefficient $6/19$ is therefore derived as the C19 coefficient divided by twice the rest frequency. Equation~\eqref{eq:schrodinger} is a finite-mode, positive-frequency, low-momentum rest-envelope theorem, not a theorem about arbitrary nonlinear native data.
+
+\section{General smooth-reference evolution theorem}
+
+Stages 11--14 leave the plane-wave sector and study arbitrary real configurations of the exact linear scalar recurrence Eq.~\eqref{eq:scalar-recurrence}.
+
+\subsection{Arbitrary-state stability}
+
+The total directed C19 relative weight is
+\begin{equation}
+  6(2)+12(1)=24.
+\end{equation}
+Lean proves that the scalar force is uniformly Lipschitz with constant
+\begin{equation}
+  19^2+4(24)=457.
+\label{eq:lipschitz}
+\end{equation}
+The centered recurrence is rewritten losslessly as a position and backward-interval velocity step. Iterating the one-step estimate gives, for initial phase error $E_0$, uniform residual $R$, and $n\dt\le T$,
+\begin{equation}
+  E_n\le e^{458T}(E_0+TR).
+\label{eq:abstract-stability}
+\end{equation}
+This result contains no Fourier or Klein--Gordon premise. A reference sequence enters only through its explicitly defined recurrence residual.
+
+\subsection{Taylor consistency}
+
+For a four-times continuously differentiable one-dimensional trace, Lean derives from Mathlib's Taylor theorem
+\begin{equation}
+  \abs{
+  f(t+h)-2f(t)+f(t-h)-h^2f''(t)}
+  \le\frac{M h^4}{12},
+\label{eq:taylor-centered}
+\end{equation}
+when the fourth derivative is bounded by $M$ on the relevant interval. Applied in time, this produces the residual term $M_t\dt^2/12$ after division by $\dt^2$.
+
+For the nine undirected C19 bond directions, Lean proves that the weighted Hessian contractions cancel all mixed entries and give exactly $12$ times the Cartesian trace. Joint spatial $C^2$ regularity supplies each bond directional second derivative through the chain rule and Hessian symmetry. Thus C19 isotropy is derived from ordinary smoothness rather than inserted as an independent compatibility axiom.
+
+If $M_s$ bounds the relevant fourth directional derivatives along the positive C19 bonds, the spatial-force defect is bounded by $2M_s$. The total consistency residual is therefore
+\begin{equation}
+  R\le\frac{M_t\dt^2}{12}+2M_s.
+\label{eq:consistency-residual}
+\end{equation}
+
+\subsection{Finite-time convergence}
+
+Substitution of Eq.~\eqref{eq:consistency-residual} into Eq.~\eqref{eq:abstract-stability} gives
+\begin{equation}
+  E_n\le e^{458T}
+  \left[E_0+T\left(\frac{M_t\dt^2}{12}+2M_s\right)\right].
+\label{eq:finite-time-bound}
+\end{equation}
+Stage 14 constructs the native phase evolution by iterating the exact phase step and proves sitewise convergence in both position and staggered velocity on each fixed finite time horizon when
+\begin{equation}
+  \dt\to0,
+  \qquad E_0\to0,
+  \qquad M_s\to0.
+\end{equation}
+This theorem has no plane-wave hypothesis. Its initial phases must be uniformly close to sampled smooth standard Klein--Gordon reference trajectories, and the family must have vanishing long-wave directional defect. It is not a theorem for every bounded lattice datum, a nonlinear v40.5 trajectory, or a fixed-physical-scale interpolation as lattice spacing tends to zero.
+
+\section{Formal verification architecture}
+
+The public entry point re-exports both the Stage 10 spectral certificate and the Stage 14 evolution result:
+\begin{lstlisting}[style=leanstyle]
+public import KleinGordonFormal.Core.KleinGordon010Certificate
+public import KleinGordonFormal.Core.KleinGordon014EvolutionConvergence
+\end{lstlisting}
+The publication audit checks the principal declarations, including
+\begin{lstlisting}[style=leanstyle]
+#print axioms v405_yields_klein_gordon_and_schrodinger
+#print axioms finite_schrodinger_waves_solve_native_equation
+#print axioms c19_isotropicWave_of_contDiff
+#print axioms smooth_standard_KG_general_convergence
+#print axioms smooth_standard_KG_family_converges
+\end{lstlisting}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.69\textwidth} >{\centering\arraybackslash}p{0.09\textwidth}}
+\caption{Machine-checked proof stages.}\label{tab:gates}\\
+\toprule
+Stage & Principal result & Status\\
+\midrule
+\endfirsthead
+\toprule
+Stage & Principal result & Status\\
+\midrule
+\endhead
+001 & Exact v40.5 action, C19 geometry, real-coordinate incident-star variation, unit inertia, and stationary vacuum & PASS\\
+002 & Action-derived selected transverse scalar tangent and centered update & PASS\\
+003 & Exact finite-lattice, finite-timestep dispersion with both signed frequencies & PASS\\
+004 & C19 coefficient $12$, normalized long-wave readout, and spatial/time error bounds & PASS\\
+005 & Three-dimensional Klein--Gordon operator for finite limiting mode sums & PASS\\
+006 & Formal mass-zero operator control and distinct zero-$\chi$ native response & PASS\\
+007 & Cumulative v40.5 Klein--Gordon certificate & PASS\\
+008 & Positive-frequency rest-envelope split, remainder bound, and scaled symbol limit & PASS\\
+009 & Free Schr\"odinger operator and finite-sum convergence & PASS\\
+010 & Joint v40.5 Klein--Gordon/Schr\"odinger certificate & PASS\\
+011 & Arbitrary-state force stability and one-step phase bound & PASS\\
+012 & Iterated finite-time residual estimate & PASS\\
+013 & Taylor consistency, $C^2$ Hessian bridge, C19 isotropy, and combined bound & PASS\\
+014 & Constructed native evolution and general smooth-reference convergence & PASS\\
+\bottomrule
+\end{longtable}
+
+The release verifier scans the formal sources for \texttt{sorry}, \texttt{admit}, and custom axiom or constant declarations, builds the complete library, runs all fourteen stage audits and the publication audit, and checks every reported kernel dependency against the allowlist
+\begin{equation}
+  \texttt{propext},
+  \qquad
+  \texttt{Classical.choice},
+  \qquad
+  \texttt{Quot.sound}.
+\end{equation}
+The expected final marker is
+\begin{lstlisting}[style=leanstyle]
+V405_KG_SCHRODINGER_GENERAL_EVOLUTION_VERIFICATION_PASS
+\end{lstlisting}
+
+\section{Review and provenance}
+
+The fourteen-stage package responds to the formal-review concern that a finite-mode spectral identity alone does not establish approximation of general lattice evolution. Stages 11--14 add the scoped stability-consistency-convergence theorem rather than broadening the spectral theorem by assertion.
+
+LeanPool review of PR 1264 produced two source-level changes that are present in the cited standalone commit: C19 bond-Hessian compatibility is derived from joint spatial $C^2$ regularity, and the headline assumptions and exposition were tightened. The reviewed pull request was merged on December 9, 2026. Archive acceptance is evidence about formal-source review and reproducibility, not validation of the physical framework.
+
+The weighted C19 second-moment geometry overlaps earlier maintained C19 formalizations. This work claims the compiled action-to-limit dependency chain and its error controls, not discovery of the general fact that symmetric lattice stencils can approximate isotropic differential operators.
+
+\section{Relation to established continuum and numerical results}
+
+The Klein--Gordon equation arose historically as a relativistic scalar wave equation \cite{klein1926,gordon1926}. The nonrelativistic positive-frequency reduction to Schr\"odinger evolution is standard in continuum analysis \cite{schrodinger1926}. Stability plus consistency as the architecture of convergence for linear finite-difference schemes is likewise classical \cite{laxrichtmyer1956,strikwerda2004}.
+
+The contribution here is not the discovery of these continuum equations. It is the machine-checked specialization of those ideas to one declared two-field C19 action, including:
+\begin{itemize}
+  \item the root action and real-coordinate incident-star variation;
+  \item the selected tangent and exact centered dispersion;
+  \item the nontrivial normalized phase readout;
+  \item explicit spatial, temporal, rest-envelope, and finite-time errors;
+  \item a formal $C^2$-to-C19-isotropy bridge; and
+  \item a compiled audit from the v40.5 root to both continuum operators and the general smooth-reference theorem.
+\end{itemize}
+
+\section{Claim boundary and open problems}
+
+\subsection{What is proved}
+
+For one selected transverse linearized branch of the named Paper 45 v40.5 action, the formalization proves exact centered lattice modes, a normalized Klein--Gordon continuum readout, and a positive-frequency low-momentum rest-envelope limit whose finite sums satisfy the free Schr\"odinger equation. Independently, it proves that constructed exact native scalar evolutions near smooth standard Klein--Gordon references converge sitewise over fixed finite times under the displayed long-wave, timestep, and initial-error assumptions.
+
+\subsection{What is not proved}
+
+The formal result does not establish:
+\begin{itemize}
+  \item that every branch of the nonlinear v40.5 action obeys either continuum equation;
+  \item convergence from every bounded or finite-energy lattice initial datum;
+  \item convergence of arbitrary nonlinear v40.5 trajectories;
+  \item a complete fixed-physical-scale interpolation theorem with an explicit lattice-spacing bridge;
+  \item a propagating native massless sector from the Stage 6 formal control;
+  \item a physical particle, Born rule, Hilbert-space quantization, interaction potential, or measurement theory;
+  \item calibration of the native coordinates, rest gap, or coefficient $12$ to SI units;
+  \item that the v40.5 action is unique, universally canonical, or a model of nature.
+\end{itemize}
+
+The lattice position and time used in these theorems are external mathematical coordinates. No internal wave-clock, wave-ruler, source, or probe construction is proved here. The normalized spectral readout and the general native-coordinate evolution theorem are related but logically distinct results.
+
+\subsection{Next formal gates}
+
+The next controlled developments are:
+\begin{enumerate}
+  \item introduce an explicit spatial lattice parameter into the general evolution theorem and prove fixed-physical-scale interpolation convergence;
+  \item extend the stability and consistency analysis to the full coupled nonlinear $\Psi$--$\chi$ evolution without assuming the desired continuum equation;
+  \item classify other linearized polarizations and backgrounds of the same action;
+  \item derive internal clocks, rulers, sources, and probes before assigning physical units or observational meaning; and
+  \item formalize any later Madelung, Hamilton--Jacobi, kinetic, or fluid limits as separate downstream gates with their own regularity and closure assumptions.
+\end{enumerate}
+
+\section{Conclusion}
+
+The fourteen-stage formalization provides a machine-checked bridge from the Paper 45 v40.5 two-field C19 action to two scoped continuum equations. The selected tangent supplies a rest gap $19^2$ and a weighted C19 spatial coefficient $12$. After an explicit normalization, finite limiting mode sums satisfy the Klein--Gordon equation. Positive-frequency selection, rest-phase removal, and parabolic scaling then produce the free Schr\"odinger coefficient $6/19$ with a proved remainder bound. A separate stability-consistency chain extends the Klein--Gordon approximation beyond plane waves to smooth non-plane-wave reference families over fixed finite times.
+
+The result is therefore stronger than a numerical resemblance or a postulated continuum dispersion, but narrower than a physical particle or universal continuum theory. Its value lies in the explicit dependency chain, error accounting, reproducibility, and claim boundary.
+
+\appendix
+
+\section{Reproduction commands}
+
+From a clean checkout of the cited commit:
+\begin{lstlisting}[style=leanstyle]
+git clone https://github.com/gpartin/LeanKleinGordonDerivation.git
+cd LeanKleinGordonDerivation
+git checkout 40d5a30ae9b36758a24c95083e76e29817f35fd3
+python scripts/verify_release.py
+\end{lstlisting}
+The pinned environment is Lean 4.33.1 and Mathlib 4.33.1 with transitive revisions recorded in \path{lake-manifest.json}.
+
+\section{Compact theorem-to-equation map}
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.43\textwidth} >{\raggedright\arraybackslash}p{0.49\textwidth}}
+\toprule
+Formal module & Principal mathematical role\\
+\midrule
+\endfirsthead
+\toprule
+Formal module & Principal mathematical role\\
+\midrule
+\endhead
+\path{KleinGordon001RootAction.lean} & v40.5 action, C19 geometry, incident-star variation, and stationary vacuum\\
+\path{KleinGordon002ScalarTangent.lean} & Selected transverse action-derived scalar tangent\\
+\path{KleinGordon003LatticeDispersion.lean} & Exact centered lattice modes and signed frequencies\\
+\path{KleinGordon004Continuum.lean} & C19 moment, normalized readout, and spatial/time errors\\
+\path{KleinGordon005Operator.lean} & Klein--Gordon finite-mode operator identity\\
+\path{KleinGordon006MasslessCorollary.lean} & Formal mass-zero control and native zero-$\chi$ comparison\\
+\path{KleinGordon007Certificate.lean} & Cumulative Klein--Gordon certificate\\
+\path{KleinGordon008SchrodingerLimit.lean} & Rest-envelope decomposition and low-momentum symbol limit\\
+\path{KleinGordon009SchrodingerOperator.lean} & Schr\"odinger equation and finite-mode convergence\\
+\path{KleinGordon010Certificate.lean} & Joint Klein--Gordon/Schr\"odinger certificate\\
+\path{KleinGordon011GeneralStability.lean} & Arbitrary-state force and one-step stability bounds\\
+\path{KleinGordon012GeneralConvergence.lean} & Iterated residual-driven finite-time estimate\\
+\path{KleinGordon013SmoothConsistency.lean} & Taylor defects, Hessian bridge, C19 isotropy, and combined bound\\
+\path{KleinGordon014EvolutionConvergence.lean} & Constructed native evolution and smooth-reference convergence\\
+\path{PublicationAudit.lean} & Publication theorem and kernel-axiom audit entry point\\
+\bottomrule
+\end{longtable}
+
+\section{Zenodo metadata summary}
+
+\begin{description}[leftmargin=2.0in,style=nextline]
+  \item[Suggested title] A Lean Verified Derivation of Klein--Gordon and Schr\"odinger Limits from a Two Field C19 Lattice Action
+  \item[Creator] Greg D. Partin, ORCID 0009-0004-0327-6528
+  \item[Resource type] Preprint
+  \item[Related software] \url{https://doi.org/10.5281/zenodo.24287570}
+  \item[Source repository] \url{https://github.com/gpartin/LeanKleinGordonDerivation}
+  \item[Version] 1.0.0
+  \item[Keywords] Lean 4; formal verification; Klein--Gordon equation; Schr\"odinger equation; lattice field theory; C19 geometry; continuum limit; finite-difference convergence
+\end{description}
+
+\begin{thebibliography}{99}
+
+\bibitem{klein1926}
+O. Klein,
+\emph{Quantentheorie und f\"unfdimensionale Relativit\"atstheorie},
+\emph{Zeitschrift f\"ur Physik} \textbf{37}, 895--906 (1926).
+\href{https://doi.org/10.1007/BF01397481}{doi:10.1007/BF01397481}.
+
+\bibitem{gordon1926}
+W. Gordon,
+\emph{Der Comptoneffekt nach der Schr\"odingerschen Theorie},
+\emph{Zeitschrift f\"ur Physik} \textbf{40}, 117--133 (1926).
+\href{https://doi.org/10.1007/BF01390840}{doi:10.1007/BF01390840}.
+
+\bibitem{schrodinger1926}
+E. Schr\"odinger,
+\emph{Quantisierung als Eigenwertproblem},
+\emph{Annalen der Physik} \textbf{384}, 361--376 (1926).
+\href{https://doi.org/10.1002/andp.19263840404}{doi:10.1002/andp.19263840404}.
+
+\bibitem{laxrichtmyer1956}
+P. D. Lax and R. D. Richtmyer,
+\emph{Survey of the stability of linear finite difference equations},
+\emph{Communications on Pure and Applied Mathematics} \textbf{9}, 267--293 (1956).
+\href{https://doi.org/10.1002/cpa.3160090206}{doi:10.1002/cpa.3160090206}.
+
+\bibitem{strikwerda2004}
+J. C. Strikwerda,
+\emph{Finite Difference Schemes and Partial Differential Equations},
+2nd ed., Society for Industrial and Applied Mathematics (2004).
+\href{https://doi.org/10.1137/1.9780898717938}{doi:10.1137/1.9780898717938}.
+
+\bibitem{lean4}
+L. de Moura and S. Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Computer Science 12699, 625--635 (2021).
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{mathlib}
+The mathlib Community,
+\emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, 367--381 (2020).
+\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{repository}
+G. D. Partin,
+\emph{Lean Klein-Gordon and Schrodinger Derivation}, version 0.14.0-research (2026).
+\url{https://github.com/gpartin/LeanKleinGordonDerivation}.
+
+\bibitem{softwaredoi}
+G. D. Partin,
+\emph{Lean Klein-Gordon and Schrodinger Derivation}, archived software record (2026).
+\href{https://doi.org/10.5281/zenodo.24287570}{doi:10.5281/zenodo.24287570}.
+
+\bibitem{paper45}
+G. D. Partin,
+\emph{Lattice Field Medium Paper 45}, concept record (2026).
+\href{https://doi.org/10.5281/zenodo.18338716}{doi:10.5281/zenodo.18338716}.
+
+\bibitem{leanpool}
+LeanPool,
+\emph{Klein--Gordon and Schr\"odinger derivation from the Paper 45 v40.5 action}, PR 1264 (2026).
+\url{https://github.com/LeanPool/lean-pool/pull/1264}.
+
+\end{thebibliography}
+
+\end{document}
