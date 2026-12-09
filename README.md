@@ -150,6 +150,14 @@ The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
 `scripts/AuditStage001.lean` through `scripts/AuditStage014.lean`.
 
+## Standalone paper
+
+The publication-ready manuscript and its build instructions are in
+[`paper/`](paper/). The paper is pinned to the reviewed public source commit
+identified in its title page and reproduces the action, both continuum-limit
+chains, the general smooth-reference evolution theorem, formal audit, and
+claim boundary.
+
 Clean-checkout instructions are in the
 [reproducibility guide](docs/REPRODUCIBILITY.md). External submission history
 is recorded in [the tracker](docs/SUBMISSION_TRACKER.md).
