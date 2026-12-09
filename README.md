@@ -1,60 +1,158 @@
-# LeanKleinGordonDerivation
+# Lean Klein-Gordon and Schrodinger Derivation
 
-A seven-stage Lean derivation of the free Klein–Gordon equation from the Lattice Field Medium (LFM) c40 action and centered update. The final certificate proves the following equation for finite sums of the normalized continuum modes of the selected small-wave branch.
+This repository is a fourteen-stage Lean 4 derivation of two scoped continuum
+limits and a general long-wave evolution theorem from the Paper 45 v40.5
+Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
+sums of modes on one selected linearized transverse branch,
 
 ```text
-(∂ₜ² − 12∇² + 361)φ = 0
+(partial_t^2 - 12 Laplacian + 361) phi = 0
 ```
 
-The public release contains all seven stages.
+and then proves that the positive-frequency, rest-phase-removed low-momentum
+envelope converges to finite mode sums satisfying
 
-The word **normalized** is essential: the continuum spectral readout removes
-the native onsite rest contribution, rescales the remaining long-wave shift by
-the squared lattice spacing, and restores the rest contribution. The proof does
-not equate the unscaled native phase frequency with the continuum readout or
-prove convergence of arbitrary nonlinear trajectories. See the precise
-[claim boundary](docs/CLAIM_BOUNDARY.md).
+```text
+i partial_t u = -(6/19) Laplacian u.
+```
 
-- [Stage 1](docs/STAGE_001.md) checks the locked action, its site variations, and the stationary background with `Ψ = 0` and `χ = (19, 0, 0)`.
-- [Stage 2](docs/STAGE_002.md) derives the first-order lattice response on a selected Ψ polarization. Lean checks the onsite gap, C19 transport, and vanishing first-order χ acceleration on this branch.
-- [Stage 3](docs/STAGE_003.md) derives the exact frequency relation on that lattice and verifies both signed frequencies for a resolved timestep.
-- [Stage 4](docs/STAGE_004.md) derives the isotropic C19 coefficient and proves that the normalized long-wavelength squared-frequency readout tends to `361 + 12|k|²`. The stage documents the normalization and bounds the lattice and timestep errors.
-- [Stage 5](docs/STAGE_005.md) converts that dispersion into the three-dimensional Klein–Gordon equation by taking actual derivatives of the limiting finite wave sums.
-- [Stage 6](docs/STAGE_006.md) verifies the formal zero-mass wave equation and checks separately that zero background χ removes transport on the selected lattice tangent.
-- [Stage 7](docs/STAGE_007.md) checks the complete chain in one certificate, including the exact lattice modes, the error bounds, and the final differential equation.
+These are the free Klein-Gordon and free Schrodinger equations in the native
+coordinate units of the proved readouts.
+
+Stages 11-14 leave the plane-wave sector. For arbitrary smooth standard
+Klein-Gordon reference trajectories satisfying C19 isotropy, Lean proves that
+the exact native scalar evolution converges sitewise in both position and
+staggered velocity on every fixed finite time horizon when the time step,
+initial mismatch, and uniform fourth-directional long-wave defect tend to
+zero. Joint spatial `C^2` regularity is proved to supply the required C19
+isotropy through the ordinary chain rule, Hessian symmetry, and the weighted
+C19 second moment. The explicit bound is
+
+```text
+exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
+```
+
+Here `Mt` bounds fourth time derivatives and `Ms` bounds fourth derivatives
+along every positive C19 bond. The constants `458`, `1/12`, and `2` are proved
+from the derived force bound, Taylor's theorem, and C19 weights.
+
+## Exact starting action
+
+The derivation does not reuse the former c40 action. It starts from the Paper
+45 v40.5 complex `C3` Psi/chi action with `chi0 = 19`, `B = 1`, `kappa = 19`,
+unit kinetic weights, the directed C19 geometry, and
+
+```text
+L = T - U
+
+T = sum_i [1/2 |Psi_t|^2 + 1/2 |chi_t|^2]
+
+Ulocal = sum_i [
+  (rhoChi - chi0^2)^6 / (4 chi0^8)
+  + rhoChi rhoPsi / 2
+  + rhoPsi^2 / 4]
+
+Uarea = sum_i sum_n [w_n/(2 chi0^2)] |W(i+n) - W(i)|^2
+Uspring = sum_i sum_n [w_n/2] |chi(i+n) - chi(i)|^2
+
+W = chi cross Psi
+U = Ulocal + Uarea + Uspring.
+```
+
+The source formalization encodes the same local energy terms and varies the
+sitewise star containing every outgoing and incoming directed bond over all
+real and imaginary field coordinates. It then proves, rather than assumes,
+the tangent used by the continuum calculation. The flat chi well and direct
+chi spring make zero first-order contribution to the pure transverse Psi
+tangent at the uniform vacuum; this is checked in Lean. The repository does
+not independently repeat the canonical finite-torus global-sum theorem.
+
+## Stages
+
+- [Stage 1](docs/STAGE_001.md): formalize the exact v40.5 action, its site
+  variation, C19 geometry, unit chi inertia, and stationary uniform vacuum.
+- [Stage 2](docs/STAGE_002.md): derive the selected transverse linear response
+  from that action, including the zero direct-spring contribution on this
+  branch.
+- [Stage 3](docs/STAGE_003.md): prove the exact finite-lattice,
+  finite-timestep dispersion relation.
+- [Stage 4](docs/STAGE_004.md): derive the C19 coefficient `12`, explicit
+  spatial/time error bounds, and the normalized long-wave spectral limit.
+- [Stage 5](docs/STAGE_005.md): prove the Klein-Gordon operator identity for
+  finite sums of the limiting modes.
+- [Stage 6](docs/STAGE_006.md): record a separate formal mass-zero operator
+  control. This stage is not a native massless-sector claim and is not needed
+  for the Schrodinger limit.
+- [Stage 7](docs/STAGE_007.md): assemble the v40.5 Klein-Gordon certificate.
+- [Stage 8](docs/STAGE_008.md): remove the positive-frequency rest phase,
+  derive the Schrodinger symbol, and prove an explicit remainder bound.
+- [Stage 9](docs/STAGE_009.md): prove the free Schrodinger differential
+  equation and pointwise finite-mode envelope convergence.
+- [Stage 10](docs/STAGE_010.md): assemble the cumulative v40.5
+  Klein-Gordon/Schrodinger certificate.
+- [Stage 11](docs/STAGE_011.md): prove an arbitrary-state uniform stability
+  bound for the exact v40.5-derived scalar force.
+- [Stage 12](docs/STAGE_012.md): iterate the stability estimate for arbitrary
+  residual-driven reference trajectories and derive an explicit finite-time
+  error bound.
+- [Stage 13](docs/STAGE_013.md): derive time and C19 spatial consistency from
+  Taylor's theorem, prove the `C^2`-to-C19-isotropy bridge, and combine it with
+  Stage 12.
+- [Stage 14](docs/STAGE_014.md): construct the exact native phase evolution
+  and prove sitewise convergence for smooth non-plane-wave families satisfying
+  the stated isotropy and derivative bounds.
+
+## Scope
+
+The continuum readout in Stages 4-5 is explicitly normalized: it subtracts
+the native rest contribution from the squared-frequency symbol, divides the
+long-wave shift by the squared lattice scale, and restores the rest
+contribution. Stages 8-9 use a second, stated low-momentum scaling after
+selecting the positive-frequency Klein-Gordon branch and removing its rest
+phase.
+
+The repository does not prove arbitrary-initial-data evolution convergence,
+nonlinear trajectory convergence, a physical particle, SI calibration, or
+that LFM is a model of nature. More precisely, the new evolution theorem is
+for initial phases uniformly close to sampled smooth Klein-Gordon references;
+it is not a theorem for every bounded lattice datum, a nonlinear v40.5
+trajectory, or fixed-physical-scale interpolation as lattice spacing tends to
+zero. See the precise [claim boundary](docs/CLAIM_BOUNDARY.md) and [red-team
+audit](docs/RED_TEAM.md).
+
+The action is deliberately identified as the named Paper 45 v40.5 action.
+This repository does not use the phrase "current canonical LFM" as a theorem
+premise or conclusion; repository-wide framework authority is a separate
+versioning decision.
+
+## Review provenance
+
+LeanPool [PR 1264](https://github.com/LeanPool/lean-pool/pull/1264), merged on
+2026-12-09, produced two source-level improvements that are backported here:
+deriving C19 bond-Hessian compatibility from joint spatial `C^2` regularity,
+and tightening the headline evolution assumptions and exposition.
+The C19 Hessian contraction overlaps the maintained second-moment geometry in
+the LeanPool lattice-Dirac and C19 field-sector projects; those antecedents are
+credited rather than presented as a new geometric discovery. The complete
+[LeanPool backport audit](docs/LEANPOOL_BACKPORT_AUDIT.md) records which prior
+reviews were applicable and which were intentionally excluded.
 
 ## Build and verify
 
-Use [Elan](https://github.com/leanprover/elan) to obtain the Lean version specified by `lean-toolchain`. Lake uses the dependency revisions in `lake-manifest.json`.
+Install [Elan](https://github.com/leanprover/elan), then run:
 
 ```sh
 lake build
-lake env lean scripts/AuditStage001.lean
-lake env lean scripts/AuditStage002.lean
-lake env lean scripts/AuditStage003.lean
-lake env lean scripts/AuditStage004.lean
-lake env lean scripts/AuditStage005.lean
-lake env lean scripts/AuditStage006.lean
-lake env lean scripts/AuditStage007.lean
-```
-
-The PowerShell verifier also scans the promoted source and checks the audit's reported axiom dependencies.
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/verify_stage7.ps1
-```
-
-The cross-platform release verifier performs the full build and checks the
-kernel-reported axiom dependencies of the publication theorems:
-
-```sh
 python scripts/verify_release.py
 ```
 
-Publication and preservation activity is recorded in the
-[external submission tracker](docs/SUBMISSION_TRACKER.md).
+The verifier builds the complete library, runs the publication audit, and
+rejects unexpected axiom dependencies. Individual stage audits are in
+`scripts/AuditStage001.lean` through `scripts/AuditStage014.lean`.
+
 Clean-checkout instructions are in the
-[reproducibility guide](docs/REPRODUCIBILITY.md).
+[reproducibility guide](docs/REPRODUCIBILITY.md). External submission history
+is recorded in [the tracker](docs/SUBMISSION_TRACKER.md).
 
 ## License
 

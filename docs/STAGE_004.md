@@ -28,4 +28,5 @@ The normalization matters. The [public audit](../scripts/AuditStage004.lean) che
 - `native_long_wave_error` bounds the lattice and timestep corrections.
 - `sampled_energy_limit` and `continuum_dispersion` identify the normalized squared-frequency limit of the exact lattice modes.
 
-The [Stage 4 proof](../KleinGordonFormal/Core/KleinGordon004Continuum.lean) comes from research commit `078b093`.
+The [Stage 4 proof](../KleinGordonFormal/Core/KleinGordon004Continuum.lean)
+is audited directly by [AuditStage004](../scripts/AuditStage004.lean).

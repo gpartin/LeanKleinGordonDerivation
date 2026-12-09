@@ -1,25 +1,37 @@
-import KleinGordonFormal.Core.KleinGordon002ScalarTangent
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Tactic.LinearCombination
+module
+
+public import KleinGordonFormal.Core.KleinGordon002ScalarTangent
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Tactic.LinearCombination
+
+/-! # Exact C19 lattice dispersion -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
 noncomputable section
 
+/-- A three-dimensional real wave vector. -/
 abbrev WaveVector := ℝ × ℝ × ℝ
 
+/-- Pair a wave vector with an integer lattice site. -/
 def dotSite (k : WaveVector) (s : Site) : ℝ :=
   k.1 * s.1 + k.2.1 * s.2.1 + k.2.2 * s.2.2
 
+/-- Real cosine lattice mode with a prescribed phase. -/
 def mode (k : WaveVector) (phase : ℝ) (s : Site) : ℝ :=
   Real.cos (phase + dotSite k s)
 
+/-- Exact spatial Fourier symbol of the directed C19 force. -/
 def spaceSymbol (k : WaveVector) : ℝ :=
   4 * (positiveBonds.map fun b => (b.weight : ℝ) * (1 - Real.cos (dotSite k b.offset))).sum
 
+/-- Squared native mode energy at background radius `r`. -/
 def nativeModeEnergySq (r : ℝ) (k : WaveVector) : ℝ :=
   square r + square r / square chi0 * spaceSymbol k
 
+/-- Exact centered-time symbol. -/
 def timeSymbol (dt omega : ℝ) : ℝ :=
   2 * (1 - Real.cos (dt * omega))
 
@@ -95,7 +107,7 @@ theorem discrete_dispersion_iff (r dt omega : ℝ) (k : WaveVector) :
 theorem timeSymbol_neg (dt omega : ℝ) : timeSymbol dt (-omega) = timeSymbol dt omega := by
   simp [timeSymbol, Real.cos_neg]
 
-/- The arcsine selects the resolved frequency before centered-time aliasing. -/
+/-- Frequency selected by the principal arcsine branch before time aliasing. -/
 def resolvedFrequency (dt energySq : ℝ) : ℝ :=
   2 * Real.arcsin (dt * Real.sqrt energySq / 2) / dt
 

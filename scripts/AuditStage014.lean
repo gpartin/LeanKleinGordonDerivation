@@ -1,0 +1,10 @@
+import KleinGordonFormal.Core.KleinGordon014EvolutionConvergence
+
+namespace KleinGordonFormal
+
+#print axioms smoothErrorEnvelope_tendsto_zero
+#print axioms phaseErrorBound_tendsto_zero
+#print axioms smooth_standard_KG_native_evolution_bound
+#print axioms smooth_standard_KG_family_converges
+
+end KleinGordonFormal

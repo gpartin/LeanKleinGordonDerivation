@@ -1,0 +1,9 @@
+import KleinGordonFormal.Core.KleinGordon012GeneralConvergence
+
+namespace KleinGordonFormal
+
+#print axioms general_phase_iteration_bound
+#print axioms general_layer_finite_time_bound
+#print axioms centeredResidual_eq_zero_iff
+
+end KleinGordonFormal

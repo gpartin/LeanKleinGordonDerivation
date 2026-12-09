@@ -1,6 +1,6 @@
 Deriving the Klein–Gordon equation from the Lattice Field Medium — Stage 4
 
-Stage 3 gave us the exact frequency relation for the selected small-wave branch on the c40 lattice. Stage 4 asks what that relation becomes when a wavelength spans many lattice cells. The continuum readout in native coordinate units gives
+Stage 3 gave us the exact frequency relation for the selected small-wave branch on the v40.5 lattice. Stage 4 asks what that relation becomes when a wavelength spans many lattice cells. The continuum readout in native coordinate units gives
 
 Ω² = 361 + 12|k|²
 

@@ -20,4 +20,6 @@ The sum takes one representative from each of the nine opposite C19 bond pairs. 
 
 This is a finite-lattice, finite-timestep identity for the linearized branch. Stage 4 will control the long-wavelength and timestep errors and specify the continuum readout.
 
-The [Lean source](../KleinGordonFormal/Core/KleinGordon003LatticeDispersion.lean) comes from research commit `078b093`. The [public audit](../scripts/AuditStage003.lean) checks the exact relation at the prepared background and the two frequency signs.
+The [Lean source](../KleinGordonFormal/Core/KleinGordon003LatticeDispersion.lean)
+and [audit](../scripts/AuditStage003.lean) check the exact relation at the
+prepared v40.5 background and both frequency signs.

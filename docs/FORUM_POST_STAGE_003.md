@@ -1,6 +1,6 @@
 Deriving the Klein–Gordon equation from the Lattice Field Medium — Stage 3
 
-Stage 2 derived the lattice update for a small disturbance on a particular c40 wave branch. Stage 3 asks what frequencies actually satisfy that update.
+Stage 2 derived the lattice update for a small disturbance on a particular v40.5 wave branch. Stage 3 asks what frequencies actually satisfy that update.
 
 We give the disturbance a sinusoidal shape, with a wave vector k specifying how its phase changes across the three lattice axes. Then we put it through the centered update. Lean proves that the mode obeys the update at every site and phase exactly when its angular frequency ω satisfies
 

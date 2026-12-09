@@ -10,7 +10,7 @@
 
 `formal_massless_dispersion` verifies the frequency relation for either sign, and `formal_wave_equation` proves the wave equation for finite sums of these continuum modes. This is a mathematical specialization of the continuum operator.
 
-The lattice calculation asks a separate question. Set the background χ to zero on the selected scalar tangent and keep the locked c40 constants. In the Stage 2 native force, both the local gap and the coefficient multiplying the C19 neighbor sum then vanish. `zero_chi_native_force` and `zero_chi_native_band` verify this for every lattice configuration of the selected scalar tangent and every wave vector, respectively. Its centered update reduces to
+The lattice calculation asks a separate question. Set the background χ to zero on the selected scalar tangent while keeping the v40.5 parameters. In the Stage 2 native force, both the local gap and the coefficient multiplying the C19 neighbor sum then vanish. `zero_chi_native_force` and `zero_chi_native_band` verify this for every lattice configuration of the selected scalar tangent and every wave vector, respectively. Its centered update reduces to
 
 ```text
 u_next(i) = 2 u_current(i) − u_previous(i).
@@ -18,4 +18,8 @@ u_next(i) = 2 u_current(i) − u_previous(i).
 
 The spatial coupling disappears on this zero-χ tangent. The two results specify the distinction between the formal zero-mass wave equation and the lattice response on this branch.
 
-The [Stage 6 proof](../KleinGordonFormal/Core/KleinGordon006MasslessCorollary.lean) comes from research commit `078b093`. The [public audit](../scripts/AuditStage006.lean) checks both equations and tests their frequency symbols at the same nonzero wave vector. Stage 7 will assemble the complete certificate.
+This is a supplemental control, not evidence for a native propagating
+massless sector, and it is not used in the Schrodinger limit. The
+[Stage 6 proof](../KleinGordonFormal/Core/KleinGordon006MasslessCorollary.lean)
+and [audit](../scripts/AuditStage006.lean) check both equations and compare
+their frequency symbols at the same nonzero wave vector.

@@ -1,19 +1,24 @@
 cff-version: 1.2.0
 message: "If you use this formal research artifact, please cite it using this metadata."
-title: "Lean Klein-Gordon Derivation"
+title: "Lean Klein-Gordon and Schrodinger Derivation"
 type: software
 authors:
   - family-names: "Partin"
     given-names: "G. D."
-version: "0.7.0-research"
-date-released: "2026-11-16"
+version: "0.14.0-research"
+date-released: "2026-12-09"
 repository-code: "https://github.com/gpartin/LeanKleinGordonDerivation"
 license: MIT
 abstract: >-
-  A Lean 4 formalization of a seven-stage, scoped Klein-Gordon continuum
-  readout from the LFM c40 two-field C19 action and centered update. The
-  release derives the selected linearized lattice mode, its exact discrete
-  dispersion, the isotropic C19 coefficient, controlled spatial and temporal
-  errors, and a normalized spectral readout whose finite continuum mode sums
-  solve the free Klein-Gordon equation. It does not prove arbitrary nonlinear
-  solution convergence, a native massless carrier, or a physical particle.
+  A Lean 4 formalization of scoped Klein-Gordon and nonrelativistic
+  Schrodinger continuum readouts from the Paper 45 v40.5 two-field directed
+  C19 area-plus-spring action. The fourteen-stage chain derives a selected
+  transverse lattice tangent, exact centered dispersion, controlled spatial
+  and temporal errors, a normalized Klein-Gordon spectral limit, and a
+  positive-frequency rest-envelope limit whose finite mode sums satisfy the
+  free Schrodinger equation. It also proves explicit arbitrary-state
+  stability, Taylor consistency, and sitewise finite-time convergence of the
+  constructed native scalar evolution to general smooth non-plane-wave
+  Klein-Gordon reference families in the stated long-wave regime. It does not
+  prove nonlinear evolution convergence, a physical particle, or SI
+  calibration.

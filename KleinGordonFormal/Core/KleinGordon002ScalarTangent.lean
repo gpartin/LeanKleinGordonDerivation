@@ -1,11 +1,17 @@
-import KleinGordonFormal.Core.KleinGordon001RootAction
+module
+
+public import KleinGordonFormal.Core.KleinGordon001RootAction
+
+/-! # Scalar transverse tangent derived from the action -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
 noncomputable section
 open TrivSqZeroExt
 
-/-- First vary the c40 configuration, then take the real site variation
+/-- First vary the Paper 45 v40.5 configuration, then take the real site variation
 that defines both forces. Two independent nilpotents retain their mixed
 coefficient, the Hessian applied to the perturbation and the site test. -/
 def potentialTangent (q u : Field ℝ) (x : Site) (test : Cell ℝ) : ℝ :=
@@ -13,9 +19,11 @@ def potentialTangent (q u : Field ℝ) (x : Site) (test : Cell ℝ) : ℝ :=
     (fun y => constantCell (jetCell (q y) (u y))) x
     (jetCell (jetCell (q x) (u x)) (constantCell test))).snd.snd
 
+/-- Linearized weak acceleration relation around a background field. -/
 def tangentAcceleration (q u a : Field ℝ) : Prop :=
   ∀ x test, cellPairing (a x) test = -potentialTangent q u x test
 
+/-- Centered update relation for the action-derived tangent dynamics. -/
 def tangentUpdate (q : Field ℝ) (dt : ℝ) (prev cur next : Field ℝ) : Prop :=
   ∃ a : Field ℝ, tangentAcceleration q cur a ∧
     ∀ x, next x = centeredCell dt (prev x) (cur x) (a x)
@@ -94,6 +102,7 @@ theorem actual_linear_response (q u : Field ℝ) (x : Site) (test : Cell ℝ) :
   have hc := (polynomial_jet_snd p).symm.trans hjet
   simpa [hc] using hd
 
+/-- Scalar C19 force on the selected transverse tangent branch. -/
 def scalarForce (radius : ℝ) (u : Site → ℝ) (x : Site) : ℝ :=
   -(square radius) * u x +
     (2 * square radius / square chi0) *
@@ -110,22 +119,43 @@ private def mixedNeighbor (r : ℝ) (z : ℝ × ℝ) :
 private abbrev liftReal : ℝ →+* Dual (Dual ℝ) :=
   (inlHom (Dual ℝ) (Dual ℝ)).comp (inlHom ℝ ℝ)
 
-theorem onsite_tangent (r : ℝ) (z : ℝ × ℝ) (test : Cell ℝ) :
+private theorem onsite_tangent (r : ℝ) (z : ℝ × ℝ) (test : Cell ℝ) :
     (onsite liftReal (mixedCenter r z test)).snd.snd =
       square r * (z.1 * test.psi.b.1 + z.2 * test.psi.b.2) := by
-  simp [onsite, liftReal, mixedCenter, constantCell, jetCell, jetVec, C3.zip,
-    vacuumCell, polarization, Cell.zero, C3.zero, square, rho, pairNorm,
-    RingHom.comp_apply]
+  simp only [onsite, liftReal, chi0, one_div, mul_inv_rev, RingHom.comp_apply,
+    inlHom_apply, inl_mul, rho, pairNorm, square, mixedCenter, jetCell, jetVec,
+    C3.zip, vacuumCell, C3.zero, polarization, constantCell, Cell.zero, snd_add,
+    snd_mul, fst_mul, fst_inl, snd_pow, fst_sub, fst_add, dual_pair_fst,
+    Nat.pred_eq_sub_one, Nat.add_one_sub_one, snd_sub, dual_pair_snd, smul_eq_mul,
+    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, snd_inl, mul_zero,
+    smul_zero, add_zero, sub_zero, nsmul_eq_mul, Nat.cast_ofNat, fst_pow,
+    MulOpposite.op_pow, MulOpposite.op_sub, MulOpposite.op_add,
+    MulOpposite.op_mul, MulOpposite.unop_add, MulOpposite.unop_mul, smul_add,
+    MulOpposite.op_zero, zero_mul, MulOpposite.op_ofNat, sub_self,
+    MulOpposite.unop_pow, MulOpposite.unop_sub, MulOpposite.unop_ofNat,
+    zero_add, MulOpposite.op_inv, zero_smul]
+  have hSix : (6 : Dual ℝ).snd = 0 := rfl
+  rw [hSix]
   ring
 
-theorem bond_tangent (r : ℝ) (b : Bond) (z w : ℝ × ℝ) (test : Cell ℝ) :
+private theorem bond_tangent (r : ℝ) (b : Bond) (z w : ℝ × ℝ) (test : Cell ℝ) :
     (bondEnergy liftReal b (mixedCenter r z test) (mixedNeighbor r w)).snd.snd =
       (b.weight : ℝ) * square r / square chi0 *
         ((z.1 - w.1) * test.psi.b.1 + (z.2 - w.2) * test.psi.b.2) := by
   simp [bondEnergy, liftReal, mixedCenter, mixedNeighbor, constantCell,
     jetCell, jetVec, C3.zip, C3.sub, vacuumCell, polarization, Cell.zero,
-    C3.zero, square, rho, pairNorm, wedge, cmul, csub, RingHom.comp_apply, chi0]
-  ring
+    C3.zero, square, rho, pairNorm, cross, cmul, csub, RingHom.comp_apply, chi0]
+  ring_nf
+
+/-- The v40.5 direct chi spring contributes no mixed coefficient when the
+perturbation lies purely in the selected transverse psi polarization. -/
+private theorem chi_spring_psi_tangent (r : ℝ) (b : Bond) (z w : ℝ × ℝ)
+    (test : Cell ℝ) :
+    (chiSpringEnergy liftReal b (mixedCenter r z test)
+      (mixedNeighbor r w)).snd.snd = 0 := by
+  simp [chiSpringEnergy, liftReal, mixedCenter, mixedNeighbor, constantCell,
+    jetCell, jetVec, C3.zip, C3.sub, vacuumCell, polarization, Cell.zero,
+    C3.zero, square, rho, pairNorm, RingHom.comp_apply]
 
 private theorem sum_force_pairing (bs : List Bond) (r : ℝ) (u : Site → ℝ × ℝ)
     (x : Site) (test : Cell ℝ) :
@@ -151,14 +181,21 @@ theorem scalar_tangent (r : ℝ) (u : Site → ℝ × ℝ) :
     -(onsite liftReal (mixedCenter r (u x) test) +
       (directedBonds.map fun b =>
         bondEnergy liftReal b (mixedCenter r (u x) test) (mixedNeighbor r (u (shift x b))) +
-        bondEnergy liftReal b (mixedNeighbor r (u (shift x b))) (mixedCenter r (u x) test)).sum).snd.snd
+        bondEnergy liftReal b (mixedNeighbor r (u (shift x b))) (mixedCenter r (u x) test) +
+        chiSpringEnergy liftReal b (mixedCenter r (u x) test)
+          (mixedNeighbor r (u (shift x b))) +
+        chiSpringEnergy liftReal b (mixedNeighbor r (u (shift x b)))
+          (mixedCenter r (u x) test)).sum).snd.snd
   simp only [TrivSqZeroExt.snd_add, snd_sum_eq, List.map_map, Function.comp_def,
-    bondEnergy_swap _ _ (mixedNeighbor _ _), bond_tangent, onsite_tangent]
+    bondEnergy_swap _ _ (mixedNeighbor _ _), bond_tangent,
+    chiSpringEnergy_swap _ _ (mixedNeighbor _ _), chi_spring_psi_tangent,
+    onsite_tangent, add_zero]
   simp only [← two_mul, ← mul_assoc]
   rw [sum_force_pairing]
   simp [cellPairing, polarization, C3.zero, scalarForce]
   ring
 
+/-- Explicit next scalar layer of the centered tangent recurrence. -/
 def scalarNext (r dt : ℝ) (prev cur : Site → ℝ) (x : Site) : ℝ :=
   2 * cur x - prev x + dt^2 * scalarForce r cur x
 

@@ -1,20 +1,29 @@
-# Stage 7 — Final certificate and audit
+# Stage 7 - v40.5 Klein-Gordon certificate
 
-`c40_yields_klein_gordon` proves the single proposition `C40KleinGordonCertificate`. It brings together the following evidence.
+`v405_yields_klein_gordon` proves the proposition
+`V405KleinGordonCertificate`. It packages:
 
-- The c40 action variations, inertia, C19 geometry, and stationary homogeneous background.
-- The exact signed lattice modes on the polarization selected by the linearized reciprocal update.
-- The spatial and temporal error bounds, normalized energy limit, and pointwise convergence of the reconstructed finite wave sums.
-- The Klein–Gordon equation for those sums, the formal zero-mass wave equation, and the separate zero-χ lattice result.
+- the exact v40.5 action variation, unit inertia, C19 geometry, and stationary
+  uniform background;
+- the derived transverse tangent and exact signed centered lattice modes;
+- spatial and temporal error bounds;
+- the normalized energy and finite-wave-sum limits; and
+- the Klein-Gordon operator identity for those finite sums.
 
-The certificate's `operatorLimit` field gives the following equation in the coordinate units of the normalized Stage 4 readout.
+Its `operatorLimit` field gives
 
 ```text
-∂ₜ²φ − 12∇²φ + 361φ = 0
+partial_t^2 phi - 12 Laplacian phi + 361 phi = 0.
 ```
 
-The `361` is the squared rest-frequency gap from the onsite response. The `12` comes from the isotropic C19 bond moment. The frequencies in the operator theorem come from the normalized phase readouts of exact lattice modes. The [Stage 4 audit](../scripts/AuditStage004.lean) also checks the unnormalized limit, which retains the rest gap alone. The certificate concerns finite superpositions on the selected linearized branch.
+The coefficient `361 = 19^2` is the squared rest-frequency gap from the mixed
+onsite response. The coefficient `12` is the proved isotropic second moment of
+the weighted C19 bonds. Neither is inserted as a Klein-Gordon parameter.
 
-The [Stage 7 audit](../scripts/AuditStage007.lean) checks the full certificate, specializes its operator field to coefficients 12 and 361, and prints the kernel axiom dependencies of the final certificate and the underlying operator theorem. The [cumulative verifier](../scripts/verify_stage7.ps1) runs the full seven-stage check.
+The certificate also retains Stage 6's explicitly labeled formal mass-zero
+control, but that control is not needed for the Klein-Gordon result or the
+Schrodinger limit beginning at Stage 8.
 
-The [certificate source](../KleinGordonFormal/Core/KleinGordon007Certificate.lean) and final audit come from research commit `078b093`.
+The [Stage 7 audit](../scripts/AuditStage007.lean) checks the certificate,
+specializes the operator to `12` and `361`, and prints its kernel axiom
+dependencies.

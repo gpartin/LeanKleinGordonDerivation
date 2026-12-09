@@ -1,6 +1,6 @@
 Deriving the Klein–Gordon equation from the Lattice Field Medium — Stage 6
 
-Stage 5 proved the free Klein–Gordon equation for continuum waves reconstructed from the normalized c40 lattice readout. Stage 6 asks what happens if we set the mass term in that continuum equation to zero and keep its spatial coefficient.
+Stage 5 proved the free Klein–Gordon equation for continuum waves reconstructed from the normalized v40.5 lattice readout. Stage 6 records a separate formal control obtained by setting the mass term in that continuum equation to zero while keeping its spatial coefficient. This is not a native massless-sector claim and is not used in the later Schrödinger limit.
 
 ∂ₜ²φ − 12∇²φ = 0
 

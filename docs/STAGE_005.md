@@ -1,6 +1,6 @@
 # Stage 5 — The three-dimensional Klein–Gordon equation
 
-[Stage 4](STAGE_004.md) derives the normalized continuum dispersion `Ω² = 361 + 12|k|²` from the selected linearized c40 branch. Stage 5 uses those frequencies to prove the differential equation in the continuum coordinates of that readout.
+[Stage 4](STAGE_004.md) derives the normalized continuum dispersion `Ω² = 361 + 12|k|²` from the selected linearized v40.5 branch. Stage 5 uses those frequencies to prove the differential equation in the continuum coordinates of that readout.
 
 ```text
 (∂ₜ² − 12∇² + 361)φ = 0
@@ -18,4 +18,7 @@ For each mode, two time derivatives multiply its amplitude by `−Ω²`. The sum
 
 The theorem is scoped to finite superpositions of the normalized continuum modes of the prepared small-wave branch. It uses coordinate units and a pointwise limit of the reconstructed waves. Stage 6 will examine the formal zero-mass specialization.
 
-The [Stage 5 proof](../KleinGordonFormal/Core/KleinGordon005Operator.lean) comes from research commit `078b093`. The [public audit](../scripts/AuditStage005.lean) checks the expanded equation with numeric coefficients, the convergence theorem, and a nonzero member of the mode family.
+The [Stage 5 proof](../KleinGordonFormal/Core/KleinGordon005Operator.lean)
+and [audit](../scripts/AuditStage005.lean) check the expanded equation with
+numeric coefficients, the convergence theorem, and a nonzero member of the
+mode family.

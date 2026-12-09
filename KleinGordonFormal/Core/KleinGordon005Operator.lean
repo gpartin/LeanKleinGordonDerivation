@@ -1,4 +1,10 @@
-import KleinGordonFormal.Core.KleinGordon004Continuum
+module
+
+public import KleinGordonFormal.Core.KleinGordon004Continuum
+
+/-! # Klein-Gordon operator for finite mode sums -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
@@ -6,36 +12,50 @@ noncomputable section
 open Filter
 open scoped Topology
 
+/-- A real scalar field on one time and three spatial coordinates. -/
 abbrev Wave := ℝ → ℝ → ℝ → ℝ → ℝ
 
+/-- Second derivative of a one-dimensional real function. -/
 def second (f : ℝ → ℝ) (s : ℝ) : ℝ := deriv (deriv f) s
 
+/-- Cartesian spatial Laplacian of a scalar wave. -/
 def laplacian (f : Wave) (t x y z : ℝ) : ℝ :=
   second (fun a => f t a y z) x +
   second (fun a => f t x a z) y +
   second (fun a => f t x y a) z
 
+/-- Klein-Gordon differential operator with squared speed and mass parameters. -/
 def kgOperator (cSq massSq : ℝ) (f : Wave) (t x y z : ℝ) : ℝ :=
   second (fun a => f a x y z) t - cSq * laplacian f t x y z + massSq * f t x y z
 
+/-- Data specifying one real plane-wave mode. -/
 structure ModeSpec where
+  /-- Real amplitude of the mode. -/
   amplitude : ℝ
+  /-- Constant phase offset. -/
   phase : ℝ
+  /-- Spatial wave vector. -/
   k : WaveVector
+  /-- Choice of positive or negative frequency branch. -/
   positiveFrequency : Bool
 
+/-- Real plane wave at a prescribed frequency. -/
 def waveAt (A phase : ℝ) (k : WaveVector) (omega : ℝ) : Wave :=
   fun t x y z => A * Real.cos (phase + k.1*x + k.2.1*y + k.2.2*z - omega*t)
 
+/-- Interpret one mode using a supplied frequency function. -/
 def modeWith (freq : ModeSpec → ℝ) (m : ModeSpec) : Wave :=
   waveAt m.amplitude m.phase m.k (freq m)
 
+/-- Finite sum of real modes using a supplied frequency function. -/
 def wavesWith (freq : ModeSpec → ℝ) (modes : List ModeSpec) : Wave :=
   fun t x y z => (modes.map fun m => modeWith freq m t x y z).sum
 
+/-- Finite sum using the limiting Klein-Gordon frequency. -/
 def waveSum (modes : List ModeSpec) : Wave :=
   wavesWith (fun m => continuumFrequency m.positiveFrequency m.k) modes
 
+/-- Finite sum using the exact sampled normalized frequency. -/
 def sampledWaveSum (h : ℝ) (modes : List ModeSpec) : Wave :=
   wavesWith (fun m => sampledReadoutFrequency m.positiveFrequency h m.k) modes
 
@@ -68,12 +88,15 @@ theorem affine_sin_deriv (A a b x : ℝ) :
   convert ((Real.hasDerivAt_sin (a+b*x)).comp x ha).const_mul A using 1 <;>
     first | rfl | ring
 
-private theorem hasDerivAt_list_sum (ms : List α) (f f' : α → ℝ → ℝ)
+/-- A finite list sum of differentiable real-parameter functions has the sum of their
+derivatives. -/
+theorem hasDerivAt_list_sum {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ms : List α) (f f' : α → ℝ → E)
     (h : ∀ m x, HasDerivAt (f m) (f' m x) x) (x : ℝ) :
     HasDerivAt (fun z => (ms.map fun m => f m z).sum)
       (ms.map fun m => f' m x).sum x := by
   induction ms with
-  | nil => simpa using hasDerivAt_const x (0:ℝ)
+  | nil => simpa using hasDerivAt_const x (0 : E)
   | cons m ms ih => convert (h m x).add ih using 1 <;> rfl
 
 theorem second_affine_cos_sum (ms : List α) (A a b : α → ℝ) (x : ℝ) :
@@ -98,7 +121,7 @@ theorem second_affine_cos_sum (ms : List α) (A a b : α → ℝ) (x : ℝ) :
 private theorem second_wave_slice (ms : List ModeSpec) (a b : ModeSpec → ℝ)
     (slice : ℝ → ℝ) (s : ℝ)
     (h : ∀ q, slice q =
-      (ms.map fun m => m.amplitude * Real.cos (a m + b m*q)).sum) :
+      (ms.map fun m => m.amplitude * Real.cos (a m + b m * q)).sum) :
     second slice s =
       (ms.map fun m => -(b m)^2 * (m.amplitude * Real.cos (a m + b m*s))).sum := by
   rw [funext h]
@@ -157,7 +180,7 @@ private theorem wave_sum_z (freq : ModeSpec → ℝ) (ms : List ModeSpec) (t x y
     simp only [wavesWith, modeWith, waveAt, h]
 
 theorem wave_operator_of_dispersion (freq : ModeSpec → ℝ) (massSq : ℝ)
-    (h : ∀ m, (freq m)^2 = massSq + speedSq * waveNormSq m.k)
+    (h : ∀ m, (freq m) ^ 2 = massSq + speedSq * waveNormSq m.k)
     (ms : List ModeSpec) (t x y z : ℝ) :
     kgOperator speedSq massSq (wavesWith freq ms) t x y z = 0 := by
   unfold kgOperator laplacian

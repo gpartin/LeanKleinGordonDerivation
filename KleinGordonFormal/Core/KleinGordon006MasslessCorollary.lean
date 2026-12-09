@@ -1,9 +1,16 @@
-import KleinGordonFormal.Core.KleinGordon005Operator
+module
+
+public import KleinGordonFormal.Core.KleinGordon005Operator
+
+/-! # Formal mass-zero operator control -/
+
+@[expose] public section
 
 namespace KleinGordonFormal
 
 noncomputable section
 
+/-- Formal zero-mass dispersion used only as an operator-level control. -/
 def formalMasslessFrequency (m : ModeSpec) : ℝ :=
   if m.positiveFrequency then Real.sqrt (speedSq * waveNormSq m.k)
   else -Real.sqrt (speedSq * waveNormSq m.k)
