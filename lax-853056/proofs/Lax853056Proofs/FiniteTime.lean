@@ -26,7 +26,7 @@ theorem growth_power_exp_bound (dt T : ℝ) (n : ℕ)
       nlinarith
     _ = Real.exp ((forceLipschitz + 1) * T) := rfl
 
-/-!
+/--
 ---
 conclusion: Lax853056.FiniteTime.iterationError_finite_time_bound
 ---
