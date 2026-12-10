@@ -32,7 +32,7 @@ conclusion: Lax853056.FiniteTime.iterationError_finite_time_bound
 ---
 Exponential domination of the amplification factor and the finite time horizon bound the accumulated residual.
 -/
-theorem iterationError_finite_time_bound (dt E0 R T : ℝ) (n : ℕ)
+theorem iterationError_finite_time_bound_proof (dt E0 R T : ℝ) (n : ℕ)
     (hdt : 0 ≤ dt) (hE0 : 0 ≤ E0) (hR : 0 ≤ R)
     (horizon : (n : ℝ) * dt ≤ T) :
     iterationError dt E0 R n ≤
