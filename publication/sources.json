@@ -1,0 +1,114 @@
+{
+  "project": "KleinGordonDerivation",
+  "repository": "LeanKleinGordonDerivation",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "patch": "b789d8f5ebcf0f02aa1e7b462ea3757aee2746b2728725d9a6def27228f86f3a",
+  "modules": [
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon001RootAction.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon001RootAction.lean",
+      "input": "931c68ec2a487fe1dae52712a59a9e54071f15b90664ecae9019eae5cc2d8c74",
+      "output": "1d71a334f305d1477c4e6f7248860f7937f154b30d3d487f92f9b8e43d148223",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon002ScalarTangent.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon002ScalarTangent.lean",
+      "input": "bb52df74f8101cb8ec7534428f929a81cbbda4292636c962a28ce8152749c87e",
+      "output": "581e490048f962189f51c35ac142255a7d177edd22890c0c51f57aae07278986",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon003LatticeDispersion.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon003LatticeDispersion.lean",
+      "input": "a39f689830e5df9362288c2fb67fea23bd51acc6ddfde8963e47434b72d0939c",
+      "output": "eb9f46b287dc0a215b65f2702c8d872494ab5583eea46c62ada9cb6207fb7dd7",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon004Continuum.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon004Continuum.lean",
+      "input": "ccaa3e4c376730b3afa7cd12379c846b9344bae5ac4d844b411d75fdfe9c1ff0",
+      "output": "10ccd0c080f5985d6a98dbffca4c75c6124a64448ede4593311ff036e4035dea",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon005Operator.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon005Operator.lean",
+      "input": "774abc9b0eeecfd4f0b31a8c36b6c140f2f6e223b0e720e9206a5cc57f71cd3c",
+      "output": "6d5ca1d59c19bf53d12d9af7061ee8068f310a3c873f85e7910ac2fc305b97ba",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon006MasslessCorollary.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon006MasslessCorollary.lean",
+      "input": "2d987b3b8214b49de3299fe59005e5ec5defae8690903308ea8f1451aa76ebcc",
+      "output": "462e5594d2dfe76d3a254c659483e595d5356c26e6528175812fb4ea655df15a",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon007Certificate.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon007Certificate.lean",
+      "input": "7b8305df340e1b9f3aaa7c9a871c05f7dd5b3d049c98f22dcdd16924cd79659f",
+      "output": "cb38dd16a2e7a1fd1aefc7142e4cf3c462baaa4f9c386936678b2cb514df66aa",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon008SchrodingerLimit.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon008SchrodingerLimit.lean",
+      "input": "ef7a9162f9ba762d3ee66313c65484e5cbe59e327a3638c91cf36d9629621b51",
+      "output": "4ad827f28d08ce1b1a7b4f706dcdca95213cfec62322f00cbfa419cc1a3bac65",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon009SchrodingerOperator.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon009SchrodingerOperator.lean",
+      "input": "ab058e10904f91fb57d06766cd2ebd7b48df83dda4b9fa224d7e71dc6daca54a",
+      "output": "82ab9627e03078fd60c1efba00db47047de4d5a2d7311ab3488ee4ba5f3cd705",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon010Certificate.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon010Certificate.lean",
+      "input": "1dcc8ece170054cf277eb912b14d6f9449d16cd209743553ddc056d5479b9844",
+      "output": "5f830749f6729c5539a6225a884c21ee6b7058a22905d8a9573dd286e282c9b9",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon011GeneralStability.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon011GeneralStability.lean",
+      "input": "7efe8568e0f1bc9e79a8379515ec4d4246c5a5f1a48f29ec9098a0061fd55c39",
+      "output": "9fd1406586e8f948025746dcdbd30d6edcea145f4fd3e1775bc854bbb10422ce",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon012GeneralConvergence.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon012GeneralConvergence.lean",
+      "input": "e32315ada70b71fb11e7809fb3b848273a4877b7131426b5ab49ac1a3a60d647",
+      "output": "6727dd1109ef0435e2f8f22dd5e9cce65b8a076f4529812276345028a4d3ce8b",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon013SmoothConsistency.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon013SmoothConsistency.lean",
+      "input": "c83643c2923001e28920db407dfc91eb6da22c2e30996905adbb3b436a045f10",
+      "output": "32fc713046c716916f5a215b422ac684ce40a56e4215820db0bf771e5780f44d",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordon014EvolutionConvergence.lean",
+      "source": "KleinGordonFormal/Core/KleinGordon014EvolutionConvergence.lean",
+      "input": "21cc5c02bcfba74011df19c1e9c4ab7d8580570c1dfde58154ede5ac1e3b111e",
+      "output": "b8254c99e34f6ac2b27a47110cf3cf870f504f9fd1c2f6d1e5596fc66887fd0e",
+      "role": "proof"
+    },
+    {
+      "file": "LeanPool/KleinGordonDerivation/Core/KleinGordonDefinitions.lean",
+      "source": "KleinGordonFormal/Core/KleinGordonDefinitions.lean",
+      "input": "53f7e5ade156c2b0fe37928e73b14929851e32c493c6224a6582fd0e8d9027dd",
+      "output": "7862d8567445300f299621a2b220ca7647148165f8c3e8bcf811ca05b3372d17",
+      "role": "proof"
+    }
+  ]
+}
