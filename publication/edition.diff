@@ -1,0 +1,199 @@
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon001RootAction.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon001RootAction.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordonDefinitions
++public import LeanPool.KleinGordonDerivation.Core.KleinGordonDefinitions
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon002ScalarTangent.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon002ScalarTangent.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon001RootAction
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon001RootAction
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon003LatticeDispersion.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon003LatticeDispersion.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon002ScalarTangent
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon002ScalarTangent
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon004Continuum.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon004Continuum.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon003LatticeDispersion
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon003LatticeDispersion
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon005Operator.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon005Operator.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon004Continuum
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon004Continuum
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon006MasslessCorollary.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon006MasslessCorollary.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon005Operator
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon005Operator
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon007Certificate.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon007Certificate.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon006MasslessCorollary
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon006MasslessCorollary
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon008SchrodingerLimit.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon008SchrodingerLimit.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon004Continuum
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon004Continuum
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon009SchrodingerOperator.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon009SchrodingerOperator.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon008SchrodingerLimit
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon008SchrodingerLimit
+@@ -5 +12 @@
+-import KleinGordonFormal.Core.KleinGordon005Operator
++import LeanPool.KleinGordonDerivation.Core.KleinGordon005Operator
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon010Certificate.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon010Certificate.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3,2 +10,2 @@
+-public import KleinGordonFormal.Core.KleinGordon007Certificate
+-public import KleinGordonFormal.Core.KleinGordon009SchrodingerOperator
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon007Certificate
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon009SchrodingerOperator
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon011GeneralStability.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon011GeneralStability.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon002ScalarTangent
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon002ScalarTangent
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon012GeneralConvergence.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon012GeneralConvergence.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon011GeneralStability
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon011GeneralStability
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon013SmoothConsistency.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon013SmoothConsistency.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3,2 +10,2 @@
+-public import KleinGordonFormal.Core.KleinGordon005Operator
+-public import KleinGordonFormal.Core.KleinGordon012GeneralConvergence
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon005Operator
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon012GeneralConvergence
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordon014EvolutionConvergence.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordon014EvolutionConvergence.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+@@ -3 +10 @@
+-public import KleinGordonFormal.Core.KleinGordon013SmoothConsistency
++public import LeanPool.KleinGordonDerivation.Core.KleinGordon013SmoothConsistency
+--- a/LeanPool/KleinGordonDerivation/Core/KleinGordonDefinitions.lean
++++ b/LeanPool/KleinGordonDerivation/Core/KleinGordonDefinitions.lean
+@@ -0,0 +1,7 @@
++/-
++Copyright (c) 2026 G. D. Partin. All rights reserved.
++Released under Apache 2.0 license as described in the file LICENSE.
++Authors: G. D. Partin
++-/
++
++/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
