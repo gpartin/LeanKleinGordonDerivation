@@ -99,16 +99,23 @@ hypothesis. It is a long-wave smooth-reference result in native coordinates;
 it is not a fixed-physical-scale interpolation theorem and is logically
 separate from the normalized spectral readout above.
 
+## Physical reconstruction and initial data
+
+[Stage 15](../KleinGordonFormal/Core/KleinGordon015Reconstruction.lean) uses the lower corner of the cell containing the physical observation point, including negative coordinates. With spacing h and spatial Lipschitz cap L, the position and staggered velocity errors are each bounded by the Stage 14 error plus 3Lh. This holds uniformly in location and in the choice of layer up to the finite time horizon. As the earlier errors and h vanish, both errors vanish even at moving observation points. The physical reference must agree with the sampled values at every grid point. The velocity reference represents the staggered velocity. The theorem does not derive a fixed physical mass or convert the velocity to an instantaneous derivative.
+
+[Stage 16](../KleinGordonFormal/Core/KleinGordon016Data.lean) allows arbitrary initial tails bounded in both components by E. Their additional error is at most exp(458 T) E. This gives convergence for vanishing tails on fixed finite horizons. Boundedness alone cannot give uniform convergence. A single-site spike, read on grids h and h/2, differs by one at x = h/2 in a fixed physical unit interval at the initial layer. The counterexample concerns uniform reconstruction and does not exclude convergence in an integral norm.
+
+## Finite action comparison
+
+The separate [C19Core bridge](../Bridge/README.md) proves equality of the shared periodic potential derivative and the local incident-star derivative. It uses a matching periodic lift and accounts for all incoming and outgoing directed bonds. The original library does not require the downstream comparison.
+
 ## What is not proved
 
 The release does not prove:
 
-- convergence from every bounded or finite-energy lattice initial datum, or a
-  complete fixed-physical-scale spatial interpolation theorem;
+- general convergence in a finite-energy norm or fixed-scale convergence without the Stage 15 sampling and regularity assumptions;
 - convergence of arbitrary nonlinear v40.5 trajectories;
-- an independent reproof of the canonical finite-periodic global-action
-  equivalence (this repository encodes and differentiates the corresponding
-  local incident star on `Z^3`);
+- equivalence for a single-site periodic lattice with self-loops or a general nonlinear continuum limit;
 - that every branch of the v40.5 action obeys either continuum equation;
 - a native propagating massless sector (Stage 6 is only a formal continuum
   operator control, and the zero-chi selected tangent has no spatial coupling);

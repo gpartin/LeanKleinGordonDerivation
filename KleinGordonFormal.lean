@@ -3,4 +3,7 @@ module
 public import KleinGordonFormal.Core.KleinGordon010Certificate
 public import KleinGordonFormal.Core.KleinGordon014EvolutionConvergence
 
-/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-014. -/
+public import KleinGordonFormal.Core.KleinGordon015Reconstruction
+public import KleinGordonFormal.Core.KleinGordon016Data
+
+/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-016. -/

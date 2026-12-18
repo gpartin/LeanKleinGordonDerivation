@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is a fourteen-stage Lean 4 derivation of two scoped continuum
+This repository is a sixteen-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -35,6 +35,16 @@ exp(458 T) * [E0 + T * (Mt dt^2 / 12 + 2 Ms)].
 Here `Mt` bounds fourth time derivatives and `Ms` bounds fourth derivatives
 along every positive C19 bond. The constants `458`, `1/12`, and `2` are proved
 from the derived force bound, Taylor's theorem, and C19 weights.
+
+## Physical reconstruction and initial data
+
+[Stage 15](KleinGordonFormal/Core/KleinGordon015Reconstruction.lean) uses the lower corner of the cell containing the physical observation point, including negative coordinates. With spacing h and spatial Lipschitz cap L, the position and staggered velocity errors are each bounded by the Stage 14 error plus 3Lh. This holds uniformly in location and in the choice of layer up to the finite time horizon. As the earlier errors and h vanish, both errors vanish even at moving observation points. The physical reference must agree with the sampled values at every grid point. The velocity reference represents the staggered velocity. The theorem does not derive a fixed physical mass or convert the velocity to an instantaneous derivative.
+
+[Stage 16](KleinGordonFormal/Core/KleinGordon016Data.lean) allows arbitrary initial tails bounded in both components by E. Their additional error is at most exp(458 T) E. This gives convergence for vanishing tails on fixed finite horizons. Boundedness alone cannot give uniform convergence. A single-site spike, read on grids h and h/2, differs by one at x = h/2 in a fixed physical unit interval at the initial layer. The counterexample concerns uniform reconstruction and does not exclude convergence in an integral norm.
+
+## Independent action comparison
+
+[KGBridge.periodic_variation](Bridge/README.md) derives the local potential variation directly from the finite global C19Core potential on every nontrivial periodic cube. Run `python Bridge/verify.py` in addition to the main verification.
 
 ## Exact starting action
 
