@@ -184,6 +184,23 @@ not independently repeat the canonical finite-torus global-sum theorem.
   and prove sitewise convergence for smooth non-plane-wave families satisfying
   the stated isotropy and derivative bounds.
 
+## Stage 23. Can spatial and temporal readings be checked independently?
+
+[Calibration](KleinGordonFormal/Core/KleinGordon023Calibration.lean) uses
+the same two-patch preparation as Stage 21. The temporal estimate compares
+four consecutive probe samples with four rest samples. The starts may differ.
+The spatial estimate uses two consecutive samples at the probe and each
+positive bond neighbor. It divides their cross product sum by probe power,
+so even a zero crossing in one sample is allowed. The spatial estimator
+uses the declared bond weights and no temporal frequency.
+
+For any fixed finite horizon and positive tolerance, all sufficiently small
+positive launches make both estimates agree with one another and with the
+spatial dispersion symbol for every pair of window starts. The same statement
+ensures positive denominators. Local simultaneous samples and known neighbor
+relations are still required. This does not measure a remote round trip,
+set an absolute length, or distinguish aliased wave vectors.
+
 ## Scope
 
 The continuum readout in Stages 4-5 is explicitly normalized: it subtracts
@@ -230,7 +247,7 @@ python scripts/verify_release.py
 
 The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
-`scripts/AuditStage001.lean` through `scripts/AuditStage022.lean`.
+`scripts/AuditStage001.lean` through `scripts/AuditStage023.lean`.
 
 ## Standalone paper
 
