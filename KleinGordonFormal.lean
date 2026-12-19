@@ -10,4 +10,6 @@ public import KleinGordonFormal.Core.KleinGordon018Shadow
 
 public import KleinGordonFormal.Core.KleinGordon019LocalScale
 
-/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-019. -/
+public import KleinGordonFormal.Core.KleinGordon020SmallData
+
+/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-020. -/

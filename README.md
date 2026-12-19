@@ -69,6 +69,20 @@ The common nonzero sampling step cancels. With b measured in native amplitude un
 
 This comparison measures centered curvature over one update. It does not identify a unique wave vector, construct a sustained clock, time a return signal or calibrate physical distances.
 
+## Stage 20. How long the launch stays close to the scalar wave
+
+[SmallData](KleinGordonFormal/Core/KleinGordon020SmallData.lean) removes the intermediate field bounds in Stage 18 for one family of launches. Write Psi along the real second axis with amplitude p and chi along the real first axis with amplitude r. Both vary freely. The proof tests the action against **every** component, so the constructed history solves the full update. With F the Stage 18 operator, the chi acceleration is
+
+```text
+p F(r p)/361 + F(r - 19) + 361 (r - 19) - 3 (r^2 - 361)^5 r / 19^8.
+```
+
+The middle two terms together give the direct chi spring. Let h be the time step with 0 < h ≤ 1/19. Bound the second layer and its backward velocity divided by 24, uniformly in space, by a for p and a² for r − 19. These are the only field bounds supplied. Start the scalar recurrence from the identical two p layers.
+
+For n advances from this pair set A = a exp(72 n h). Whenever A ≤ 1, `launch_bound` proves that the same weighted bounds are A for p, A² for r − 19 and A³ for the difference between p and the scalar wave. For a tolerance ε in both unweighted position and velocity, choose a duration T with a exp(72 T) ≤ 1 and 24 (a exp(72 T))³ ≤ ε. Then `launch_shadow` covers every n h ≤ T. For fixed T and positive ε a sufficiently small positive launch always qualifies.
+
+These sufficient bounds are conservative. The constants 24 and 72 come from the error estimate. They do not enter the action. The theorem gives no maximum lifetime, general complex-data result, absolute units, or moving-detector conclusion.
+
 ## Independent action comparison
 
 [KGBridge.periodic_variation](Bridge/README.md) derives the local potential variation directly from the finite global C19Core potential on every nontrivial periodic cube. Run `python Bridge/verify.py` in addition to the main verification.
@@ -185,7 +199,7 @@ python scripts/verify_release.py
 
 The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
-`scripts/AuditStage001.lean` through `scripts/AuditStage019.lean`.
+`scripts/AuditStage001.lean` through `scripts/AuditStage020.lean`.
 
 ## Standalone paper
 
