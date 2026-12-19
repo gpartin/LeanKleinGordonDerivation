@@ -49,6 +49,12 @@ def main():
     run("lean", "-DwarningAsError=true", "-o", str(core_target),
         str(core.relative_to(ROOT)), env=env)
 
+    for name in ("C19RotatingSector", "C19NonlinearTail"):
+        own = ROOT / "Localization" / f"{name}.lean"
+        target = build / "Localization" / f"{name}.olean"
+        run("lean", "-DwarningAsError=true", "-o", str(target),
+            str(own.relative_to(ROOT)), env=env)
+
     declarations = (
         "native_exterior_decay_in_cells",
         "native_detuning_pos_iff",
@@ -59,11 +65,17 @@ def main():
         "RotatingCore.core_lower_bound_pos",
         "RotatingCore.eliminate_area",
         "RotatingCore.chi_lt_vacuum_at_max",
+        "Rotating.phase_acceleration",
+        "Rotating.phase_update_equations",
+        "Rotating.harmonic_native_update",
+        "Rotating.nonlinear_exterior_decay_in_cells",
+        "Rotating.native_rotating_nonlinear_tail",
     )
     smoke = build / "Audit.lean"
     smoke.write_text(
         "import Localization.C19CombesThomas\n"
         "import Localization.C19RotatingCoreCertificate\n"
+        "import Localization.C19NonlinearTail\n"
         + "".join(f"#print axioms KleinGordonFormal.Localization.{name}\n"
                   for name in declarations),
         encoding="utf-8",

@@ -290,7 +290,7 @@ private theorem cellRadius_step (x z : Site) {b : Bond} (hb : b ∈ directedBond
 def distanceTo (S : Finset Site) (hS : S.Nonempty) (x : Site) : ℝ :=
   S.inf' hS (cellRadius x)
 
-private theorem distanceTo_zero {S : Finset Site} (hS : S.Nonempty)
+theorem distanceTo_zero {S : Finset Site} (hS : S.Nonempty)
     {x : Site} (hx : x ∈ S) : distanceTo S hS x = 0 := by
   unfold distanceTo
   apply le_antisymm
@@ -299,7 +299,7 @@ private theorem distanceTo_zero {S : Finset Site} (hS : S.Nonempty)
     intro y _
     exact (abs_nonneg _).trans (le_max_left _ _)
 
-private theorem distanceTo_step {S : Finset Site} (hS : S.Nonempty)
+theorem distanceTo_step {S : Finset Site} (hS : S.Nonempty)
     (x : Site) {b : Bond} (hb : b ∈ directedBonds) :
     |distanceTo S hS x - distanceTo S hS (shift x b)| ≤ 1 := by
   unfold distanceTo

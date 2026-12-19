@@ -1,12 +1,13 @@
 # An unforced rotating matter core in the nonlinear C19 system
 
-**Status:** Analytic existence proof for the native nonlinear equations. The optional
-[Lean certificate](C19RotatingCoreCertificate.lean) checks the trial-energy inequalities,
-the multiplier bound, the algebra eliminating the matter Laplacian, and the sign test at
-a maximum of χ. Lean does not yet check the finite-dimensional minimization, the
-full-action-to-ansatz reduction, or the infinite-lattice compactness argument below.
-The existing [Combes–Thomas module](C19CombesThomas.lean) proves a different,
-conditional finite-patch result for a linearized matter field.
+**Status:** Analytic existence proof for the native nonlinear equations. Lean
+checks the [exact rotating-phase reduction](C19RotatingSector.lean), the
+[nonlinear matter tail with varying χ](C19NonlinearTail.lean), and the
+[trial-energy arithmetic, frequency bounds and χ maximum sign test](C19RotatingCoreCertificate.lean).
+Lean does not yet check the finite-dimensional minimization or the
+infinite-lattice compactness argument below. The [Combes–Thomas module](C19CombesThomas.lean)
+proves a separate conditional finite-patch result for the linearized matter field
+and supplies the lattice distance lemmas reused by the nonlinear tail proof.
 
 ## Statement
 
@@ -150,6 +151,7 @@ stability under perturbations, spontaneous formation, mobility, an exactly
 preserved limiting norm of 32, spin, or identification with a physical
 electron. The analytic tail bound here uses a direct maximum argument on
 the actual variable-background equations; it does not assume the flat
-exterior of the earlier Lean theorem. A full Lean formalization should
-prove the exact complex ansatz reduction and finite-torus minimization before
-the diagonal limit and the infinite-lattice bounds.
+exterior of the earlier Lean theorem. A full Lean existence formalization still needs the finite-torus minimization,
+its variational identity, and the diagonal limit. The verified nonlinear tail
+does not require that existence step: it applies to any profile satisfying its stated
+native-update, boundedness and exterior recovery hypotheses.

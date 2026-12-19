@@ -16,6 +16,22 @@ not the existence or infinite-lattice limit.
 
 The patch is finite and the field obeys the *linearized* transverse update on its exterior sites. The prescribed values off the patch are boundary data, including outer-boundary data if nonzero. The result bounds the tail for an already supplied harmonic profile; it does not establish a self-sustaining nonlinear core, localization of χ or of a Dirac spinor, or an infinite-volume limit.
 
+## Nonlinear extension
+
+[C19RotatingSector.lean](C19RotatingSector.lean) checks both directions of the
+exact two-field centered update on orthogonal rotating profiles. In particular,
+it uses the full action variation against arbitrary six complex-coordinate
+tests, not a scalar force imposed on the core.
+
+[C19NonlinearTail.lean](C19NonlinearTail.lean) proves the matter bound even
+when χ varies outside the core. For a rotating profile with multiplier at most
+317 and exterior χ² at least 336, (χΨ)'s magnitude contracts its neighboring
+upper bound by a factor at most 12/17 per step. If χ is at least 9 and
+the weighted amplitude is globally bounded by M, the exact native-step
+theorem gives a matter amplitude bound of (M/9)(12/17)^n for every integer n
+not exceeding the Chebyshev distance to a finite set covering the unrecovered
+sites. It does not prove that such a profile exists or is stable.
+
 ## Verify
 
 From the Klein–Gordon repo root, with the usual Lean 4.36.0 / Mathlib cache:
