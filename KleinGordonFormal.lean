@@ -14,4 +14,6 @@ public import KleinGordonFormal.Core.KleinGordon020SmallData
 
 public import KleinGordonFormal.Core.KleinGordon021Window
 
-/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-021. -/
+public import KleinGordonFormal.Core.KleinGordon022Integrated
+
+/-! Public entry point for KLEINGORDON-001 through KLEINGORDON-022. -/

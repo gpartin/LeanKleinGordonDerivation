@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is a twenty-one-stage Lean 4 derivation of two scoped continuum
+This repository is a twenty-two-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -96,6 +96,23 @@ Each station reads four successive signed Psi values y0 through y3. Its dimensio
 A common nonzero gain cancels. Successive samples of the reference tone cannot both vanish. For every fixed N, wave vector and positive tolerance, `all_windows` proves that all sufficiently small positive launches keep both denominators and the reference reading positive. The probe-to-reference ratio differs from the squared native mode energy divided by 361 by less than the tolerance **at every window from 0 through N**. No per-window retuning is used.
 
 The cut and station positions are preparation coordinates. The ratio uses local samples with synchronized windows. A ruler, clock synchronization by signals, and absolute units remain separate. The proof allows the required amplitude and separation to depend on the horizon.
+
+## Stage 22. Which initial errors disappear over a region?
+
+[Integrated](KleinGordonFormal/Core/KleinGordon022Integrated.lean) returns to the exact **scalar tangent**. For a finite set S, weight each absolute error by the cell volume h³ and sum over S. Use this measure separately for position and staggered velocity. The spatial sampling width h and centered time step dt play different roles.
+
+If each initial difference has total weighted error at most A on every finite set, the error on any set through time T is bounded by exp(458 T) A for 0 ≤ dt ≤ 1. Translation by a C19 bond preserves the total bound, so the proof works even when the reference wave has infinite total magnitude. If the reference approximation already has uniform error B, then on regions of volume at most V the combined error is at most
+
+```text
+V B + exp(458 T) A.
+```
+
+Thus vanishing integrated perturbations preserve convergence of a uniformly accurate family on bounded volumes. This comparison uses sampled reference values. The original spatial consistency requirements for a continuum reference remain in force.
+
+- **One-site spike.** Its pointwise error can be one. Its weighted cost starts at h³ and goes to zero for fixed T as h decreases, even on growing sets.
+- **Alternating planes.** A fixed initial profile equal to one on odd first coordinates and zero on even ones defeats convergence to any one sampled function on the fixed box [0,2) × [0,1) × [0,1). At width 1/n the odd planes have total volume one. At width 1/(2n) those very same physical points all have even indices. The coarse absolute error plus eight times the fine absolute error is at least one. Failure already occurs on the initial layer.
+
+Arbitrary bounded data therefore do not suffice for this form of convergence. The result concerns absolute differences and leaves open other notions of convergence such as weak averaging.
 
 ## Independent action comparison
 
@@ -213,7 +230,7 @@ python scripts/verify_release.py
 
 The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
-`scripts/AuditStage001.lean` through `scripts/AuditStage021.lean`.
+`scripts/AuditStage001.lean` through `scripts/AuditStage022.lean`.
 
 ## Standalone paper
 
