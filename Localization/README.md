@@ -2,6 +2,12 @@
 
 The theorem in `C19CombesThomas.lean` applies the discrete Combes–Thomas estimate formalized by Michel Hua to the native centered transverse matter update in the main Klein–Gordon proof. Hua's upstream module is imported, not reimplemented; the underlying estimate is due to Jean-Michel Combes and Lawrence Thomas.
 
+
+For an unforced nonlinear standing wave, see the separate
+[rotating-core existence argument](ROTATING_CORE.md). It is analytic;
+the accompanying Lean file checks the trial constants and χ sign lemma,
+not the existence or infinite-lattice limit.
+
 ## What the proof checks
 
 - The action-derived scalar update at the vacuum radius 19. Two surrounding frames equal to `gain * u` around a central frame `u` give the exact harmonic equation at the central crest, with `gain = cos Ω` for a harmonic history.
@@ -18,6 +24,6 @@ From the Klein–Gordon repo root, with the usual Lean 4.36.0 / Mathlib cache:
 python Localization/verify.py PATH_TO_LOCAL_LEANPOOL_CHECKOUT
 ```
 
-The verifier reads the exact Apache-2.0 upstream proof blob from the local LeanPool checkout, converts it to a Lean import under the ignored build directory, builds the extension, and prints its axiom audit. Neither repository's remote is changed. This is optional and does not change the default KG build or its dependencies.
+The verifier reads the exact Apache-2.0 upstream proof blob from the local LeanPool checkout, converts it to a Lean import under the ignored build directory, builds the extension and rotating-core certificate, and prints their axiom audit. Neither repository's remote is changed. This is optional and does not change the default KG build or its dependencies.
 
 Upstream: [Michel Hua, DiscreteCombesThomas](https://github.com/LeanPool/lean-pool/blob/bb5157f0f70bf326aa913a00310efc2ad77979ad/LeanPool/DiscreteCombesThomas.lean). Blob: `42ce74a3cf73661027c475b841cec822260d1f00`.

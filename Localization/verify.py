@@ -44,11 +44,28 @@ def main():
     run("lean", "-DwarningAsError=true", "-o", str(target),
         str(own.relative_to(ROOT)), env=env)
 
+    core = ROOT / "Localization" / "C19RotatingCoreCertificate.lean"
+    core_target = build / "Localization" / "C19RotatingCoreCertificate.olean"
+    run("lean", "-DwarningAsError=true", "-o", str(core_target),
+        str(core.relative_to(ROOT)), env=env)
+
+    declarations = (
+        "native_exterior_decay_in_cells",
+        "native_detuning_pos_iff",
+        "RotatingCore.trial_energy_lt",
+        "RotatingCore.well_at_nine_exceeds_budget",
+        "RotatingCore.multiplier_lt",
+        "RotatingCore.tail_margin",
+        "RotatingCore.core_lower_bound_pos",
+        "RotatingCore.eliminate_area",
+        "RotatingCore.chi_lt_vacuum_at_max",
+    )
     smoke = build / "Audit.lean"
     smoke.write_text(
         "import Localization.C19CombesThomas\n"
-        "#print axioms KleinGordonFormal.Localization.native_exterior_decay_in_cells\n"
-        "#print axioms KleinGordonFormal.Localization.native_detuning_pos_iff\n",
+        "import Localization.C19RotatingCoreCertificate\n"
+        + "".join(f"#print axioms KleinGordonFormal.Localization.{name}\n"
+                  for name in declarations),
         encoding="utf-8",
     )
     raw = run("lean", str(smoke.relative_to(ROOT)), env=env, capture_output=True).stdout
@@ -59,7 +76,7 @@ def main():
         axioms = block.split("]", 1)[0]
         if set(a.strip() for a in axioms.split(",")) - audited:
             raise SystemExit(f"Unexpected axiom: {axioms}")
-    if report.count("native_") != 2:
+    if not all(f"\'KleinGordonFormal.Localization.{name}\'" in report for name in declarations):
         raise SystemExit("Missing theorem from the axiom audit")
 
 
