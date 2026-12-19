@@ -105,6 +105,12 @@ separate from the normalized spectral readout above.
 
 [Stage 16](../KleinGordonFormal/Core/KleinGordon016Data.lean) allows arbitrary initial tails bounded in both components by E. Their additional error is at most exp(458 T) E. This gives convergence for vanishing tails on fixed finite horizons. Boundedness alone cannot give uniform convergence. A single-site spike, read on grids h and h/2, differs by one at x = h/2 in a fixed physical unit interval at the initial layer. The counterexample concerns uniform reconstruction and does not exclude convergence in an integral norm.
 
+## Direct transverse spring
+
+The [Stage 17 spring proof](../KleinGordonFormal/Core/KleinGordon017Spring.lean) takes a transverse perturbation of chi with Psi zero. The Hessian of the original action gives a spatial term from the direct chi spring. Its squared frequency symbol is the C19 spatial symbol plus 3 (r^2 - 361)^5 / 19^8. Both the radius-19 vacuum and the zero state are stationary. At radius 19 the local term vanishes. A pair of transverse quadratures solves the centered tangent update under the resolved timestep bound. On an axis the symbol is 24 (1 - cos k), the spatial factor in the existing Maxwell dispersion. At zero the local term is -1083 and the spatial symbol is at most 96, so no real frequency can satisfy this oscillatory dispersion at any nonzero timestep.
+
+This result concerns the linear response to a perturbation. The exact finite Maxwell preparation additionally controls total chi density. Matching its phase symbol alone gives no electric or magnetic readout, energy identification or nonlinear superposition law. The formal mass-zero control in Stage 6 and the zero-background Psi tangent retain their original meanings.
+
 ## Finite action comparison
 
 The separate [C19Core bridge](../Bridge/README.md) proves equality of the shared periodic potential derivative and the local incident-star derivative. It uses a matching periodic lift and accounts for all incoming and outgoing directed bonds. The original library does not require the downstream comparison.
@@ -117,8 +123,7 @@ The release does not prove:
 - convergence of arbitrary nonlinear v40.5 trajectories;
 - equivalence for a single-site periodic lattice with self-loops or a general nonlinear continuum limit;
 - that every branch of the v40.5 action obeys either continuum equation;
-- a native propagating massless sector (Stage 6 is only a formal continuum
-  operator control, and the zero-chi selected tangent has no spatial coupling);
+- a nonlinear massless sector from the Stage 17 tangent alone, or a classification of populated backgrounds;
 - a physical particle, quantum measurement rule, Hilbert-space quantization,
   interaction potential, SI calibration, or experimental prediction; or
 - that v40.5 is a universal master equation or a model of nature.

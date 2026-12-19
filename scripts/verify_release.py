@@ -83,6 +83,7 @@ def main() -> int:
         "AuditStage014.lean": 4,
         "AuditStage015.lean": 3,
         "AuditStage016.lean": 5,
+        "AuditStage017.lean": 11,
     }
     for filename, expected in stage_reports.items():
         report = run("lake", "env", "lean", f"scripts/{filename}")

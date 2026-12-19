@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is a sixteen-stage Lean 4 derivation of two scoped continuum
+This repository is a seventeen-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -41,6 +41,10 @@ from the derived force bound, Taylor's theorem, and C19 weights.
 [Stage 15](KleinGordonFormal/Core/KleinGordon015Reconstruction.lean) uses the lower corner of the cell containing the physical observation point, including negative coordinates. With spacing h and spatial Lipschitz cap L, the position and staggered velocity errors are each bounded by the Stage 14 error plus 3Lh. This holds uniformly in location and in the choice of layer up to the finite time horizon. As the earlier errors and h vanish, both errors vanish even at moving observation points. The physical reference must agree with the sampled values at every grid point. The velocity reference represents the staggered velocity. The theorem does not derive a fixed physical mass or convert the velocity to an instantaneous derivative.
 
 [Stage 16](KleinGordonFormal/Core/KleinGordon016Data.lean) allows arbitrary initial tails bounded in both components by E. Their additional error is at most exp(458 T) E. This gives convergence for vanishing tails on fixed finite horizons. Boundedness alone cannot give uniform convergence. A single-site spike, read on grids h and h/2, differs by one at x = h/2 in a fixed physical unit interval at the initial layer. The counterexample concerns uniform reconstruction and does not exclude convergence in an integral norm.
+
+The [Stage 17 spring proof](KleinGordonFormal/Core/KleinGordon017Spring.lean) takes a transverse perturbation of chi with Psi zero. The Hessian of the original action gives a spatial term from the direct chi spring. Its squared frequency symbol is the C19 spatial symbol plus 3 (r^2 - 361)^5 / 19^8. Both the radius-19 vacuum and the zero state are stationary. At radius 19 the local term vanishes. A pair of transverse quadratures solves the centered tangent update under the resolved timestep bound. On an axis the symbol is 24 (1 - cos k), the spatial factor in the existing Maxwell dispersion. At zero the local term is -1083 and the spatial symbol is at most 96, so no real frequency can satisfy this oscillatory dispersion at any nonzero timestep.
+
+This result concerns the linear response to a perturbation. The exact finite Maxwell preparation additionally controls total chi density. Matching its phase symbol alone gives no electric or magnetic readout, energy identification or nonlinear superposition law. The formal mass-zero control in Stage 6 and the zero-background Psi tangent retain their original meanings.
 
 ## Independent action comparison
 
