@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is a seventeen-stage Lean 4 derivation of two scoped continuum
+This repository is an eighteen-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -45,6 +45,17 @@ from the derived force bound, Taylor's theorem, and C19 weights.
 The [Stage 17 spring proof](KleinGordonFormal/Core/KleinGordon017Spring.lean) takes a transverse perturbation of chi with Psi zero. The Hessian of the original action gives a spatial term from the direct chi spring. Its squared frequency symbol is the C19 spatial symbol plus 3 (r^2 - 361)^5 / 19^8. Both the radius-19 vacuum and the zero state are stationary. At radius 19 the local term vanishes. A pair of transverse quadratures solves the centered tangent update under the resolved timestep bound. On an axis the symbol is 24 (1 - cos k), the spatial factor in the existing Maxwell dispersion. At zero the local term is -1083 and the spatial symbol is at most 96, so no real frequency can satisfy this oscillatory dispersion at any nonzero timestep.
 
 This result concerns the linear response to a perturbation. The exact finite Maxwell preparation additionally controls total chi density. Matching its phase symbol alone gives no electric or magnetic readout, energy identification or nonlinear superposition law. The formal mass-zero control in Stage 6 and the zero-background Psi tangent retain their original meanings.
+
+[Stage 18](KleinGordonFormal/Core/KleinGordon018Shadow.lean) compares real orthogonal histories solving both nonlinear equations with the scalar transverse update. Psi is on the second axis and chi on the first. Both may vary by site and time. The original action gives the exact Psi acceleration r F(r p)/361 - p^3, with F the radius-19 scalar force, p the Psi amplitude and r the chi amplitude. This expression includes both endpoints of every area bond.
+
+For 0 < dt ≤ 1, over N steps with N dt ≤ T, suppose every middle layer satisfies |p| ≤ P and |r - 19| ≤ D. With initial phase error E the position and backward-velocity errors are at most
+
+```text
+exp(458 T) (E + T R)
+R = 457 P D (38 + D) / 361 + P^3
+```
+
+This is a sufficient test at a chosen tolerance. Its exponential can make it very conservative. The theorem assumes those bounds only on the finite interval. It does not predict how long they follow from the initial fields alone or prove that unrelated data remain in this real sector.
 
 ## Independent action comparison
 

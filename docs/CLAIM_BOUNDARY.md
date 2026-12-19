@@ -111,6 +111,19 @@ The [Stage 17 spring proof](../KleinGordonFormal/Core/KleinGordon017Spring.lean)
 
 This result concerns the linear response to a perturbation. The exact finite Maxwell preparation additionally controls total chi density. Matching its phase symbol alone gives no electric or magnetic readout, energy identification or nonlinear superposition law. The formal mass-zero control in Stage 6 and the zero-background Psi tangent retain their original meanings.
 
+## Nonlinear comparison
+
+[Stage 18](../KleinGordonFormal/Core/KleinGordon018Shadow.lean) compares real orthogonal histories solving both nonlinear equations with the scalar transverse update. Psi is on the second axis and chi on the first. Both may vary by site and time. The original action gives the exact Psi acceleration r F(r p)/361 - p^3, with F the radius-19 scalar force, p the Psi amplitude and r the chi amplitude. This expression includes both endpoints of every area bond.
+
+For 0 < dt ≤ 1, over N steps with N dt ≤ T, suppose every middle layer satisfies |p| ≤ P and |r - 19| ≤ D. With initial phase error E the position and backward-velocity errors are at most
+
+```text
+exp(458 T) (E + T R)
+R = 457 P D (38 + D) / 361 + P^3
+```
+
+This is a sufficient test at a chosen tolerance. Its exponential can make it very conservative. The theorem assumes those bounds only on the finite interval. It does not predict how long they follow from the initial fields alone or prove that unrelated data remain in this real sector.
+
 ## Finite action comparison
 
 The separate [C19Core bridge](../Bridge/README.md) proves equality of the shared periodic potential derivative and the local incident-star derivative. It uses a matching periodic lift and accounts for all incoming and outgoing directed bonds. The original library does not require the downstream comparison.
