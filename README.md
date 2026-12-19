@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is an eighteen-stage Lean 4 derivation of two scoped continuum
+This repository is a twenty-two-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -68,6 +68,51 @@ At each center read three consecutive values of the second real Psi component. D
 The common nonzero sampling step cancels. With b measured in native amplitude units, these readings recover the spatial symbol without using the wave vector in the estimator. As b tends to zero through nonzero amplitudes, the ratio tends to the free squared mode energy divided by 361. A zero amplitude gives no usable reference.
 
 This comparison measures centered curvature over one update. It does not identify a unique wave vector, construct a sustained clock, time a return signal or calibrate physical distances.
+
+## Stage 20. How long the launch stays close to the scalar wave
+
+[SmallData](KleinGordonFormal/Core/KleinGordon020SmallData.lean) removes the intermediate field bounds in Stage 18 for one family of launches. Write Psi along the real second axis with amplitude p and chi along the real first axis with amplitude r. Both vary freely. The proof tests the action against **every** component, so the constructed history solves the full update. With F the Stage 18 operator, the chi acceleration is
+
+```text
+p F(r p)/361 + F(r - 19) + 361 (r - 19) - 3 (r^2 - 361)^5 r / 19^8.
+```
+
+The middle two terms together give the direct chi spring. Let h be the time step with 0 < h ≤ 1/19. Bound the second layer and its backward velocity divided by 24, uniformly in space, by a for p and a² for r − 19. These are the only field bounds supplied. Start the scalar recurrence from the identical two p layers.
+
+For n advances from this pair set A = a exp(72 n h). Whenever A ≤ 1, `launch_bound` proves that the same weighted bounds are A for p, A² for r − 19 and A³ for the difference between p and the scalar wave. For a tolerance ε in both unweighted position and velocity, choose a duration T with a exp(72 T) ≤ 1 and 24 (a exp(72 T))³ ≤ ε. Then `launch_shadow` covers every n h ≤ T. For fixed T and positive ε a sufficiently small positive launch always qualifies.
+
+These sufficient bounds are conservative. The constants 24 and 72 come from the error estimate. They do not enter the action. The theorem gives no maximum lifetime, general complex-data result, absolute units, or moving-detector conclusion.
+
+## Stage 21. Repeated readings with one launch
+
+[Window](KleinGordonFormal/Core/KleinGordon021Window.lean) applies Stage 20 to one freely evolving real orthogonal history. Choose a finite last window N. Both launch layers contain a cosine on the left of the cut x = N + 3 and a constant reference on the right. The centers are at 0 and 2N + 7. Chi starts at 19 everywhere and responds to the wave. A directed bond can change the first coordinate by at most one. This keeps the two **linear comparison** records inside their own initial patches for all the required samples. Stage 20 controls the nonlinear error.
+
+Each station reads four successive signed Psi values y0 through y3. Its dimensionless curvature reading is
+
+```text
+[(2 y1 - y0 - y2) y1 + (2 y2 - y1 - y3) y2] / (y1^2 + y2^2).
+```
+
+A common nonzero gain cancels. Successive samples of the reference tone cannot both vanish. For every fixed N, wave vector and positive tolerance, `all_windows` proves that all sufficiently small positive launches keep both denominators and the reference reading positive. The probe-to-reference ratio differs from the squared native mode energy divided by 361 by less than the tolerance **at every window from 0 through N**. No per-window retuning is used.
+
+The cut and station positions are preparation coordinates. The ratio uses local samples with synchronized windows. A ruler, clock synchronization by signals, and absolute units remain separate. The proof allows the required amplitude and separation to depend on the horizon.
+
+## Stage 22. Which initial errors disappear over a region?
+
+[Integrated](KleinGordonFormal/Core/KleinGordon022Integrated.lean) returns to the exact **scalar tangent**. For a finite set S, weight each absolute error by the cell volume h³ and sum over S. Use this measure separately for position and staggered velocity. The spatial sampling width h and centered time step dt play different roles.
+
+If each initial difference has total weighted error at most A on every finite set, the error on any set through time T is bounded by exp(458 T) A for 0 ≤ dt ≤ 1. Translation by a C19 bond preserves the total bound, so the proof works even when the reference wave has infinite total magnitude. If the reference approximation already has uniform error B, then on regions of volume at most V the combined error is at most
+
+```text
+V B + exp(458 T) A.
+```
+
+Thus vanishing integrated perturbations preserve convergence of a uniformly accurate family on bounded volumes. This comparison uses sampled reference values. The original spatial consistency requirements for a continuum reference remain in force.
+
+- **One-site spike.** Its pointwise error can be one. Its weighted cost starts at h³ and goes to zero for fixed T as h decreases, even on growing sets.
+- **Alternating planes.** A fixed initial profile equal to one on odd first coordinates and zero on even ones defeats convergence to any one sampled function on the fixed box [0,2) × [0,1) × [0,1). At width 1/n the odd planes have total volume one. At width 1/(2n) those very same physical points all have even indices. The coarse absolute error plus eight times the fine absolute error is at least one. Failure already occurs on the initial layer.
+
+Arbitrary bounded data therefore do not suffice for this form of convergence. The result concerns absolute differences and leaves open other notions of convergence such as weak averaging.
 
 ## Independent action comparison
 
@@ -139,6 +184,23 @@ not independently repeat the canonical finite-torus global-sum theorem.
   and prove sitewise convergence for smooth non-plane-wave families satisfying
   the stated isotropy and derivative bounds.
 
+## Stage 23. Can spatial and temporal readings be checked independently?
+
+[Calibration](KleinGordonFormal/Core/KleinGordon023Calibration.lean) uses
+the same two-patch preparation as Stage 21. The temporal estimate compares
+four consecutive probe samples with four rest samples. The starts may differ.
+The spatial estimate uses two consecutive samples at the probe and each
+positive bond neighbor. It divides their cross product sum by probe power,
+so even a zero crossing in one sample is allowed. The spatial estimator
+uses the declared bond weights and no temporal frequency.
+
+For any fixed finite horizon and positive tolerance, all sufficiently small
+positive launches make both estimates agree with one another and with the
+spatial dispersion symbol for every pair of window starts. The same statement
+ensures positive denominators. Local simultaneous samples and known neighbor
+relations are still required. This does not measure a remote round trip,
+set an absolute length, or distinguish aliased wave vectors.
+
 ## Scope
 
 The continuum readout in Stages 4-5 is explicitly normalized: it subtracts
@@ -185,7 +247,7 @@ python scripts/verify_release.py
 
 The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
-`scripts/AuditStage001.lean` through `scripts/AuditStage019.lean`.
+`scripts/AuditStage001.lean` through `scripts/AuditStage023.lean`.
 
 ## Standalone paper
 
