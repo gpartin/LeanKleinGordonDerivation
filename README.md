@@ -1,6 +1,6 @@
 # Lean Klein-Gordon and Schrodinger Derivation
 
-This repository is an eighteen-stage Lean 4 derivation of two scoped continuum
+This repository is a twenty-one-stage Lean 4 derivation of two scoped continuum
 limits and a general long-wave evolution theorem from the Paper 45 v40.5
 Lattice Field Medium (LFM) action. The spectral certificate proves, for finite
 sums of modes on one selected linearized transverse branch,
@@ -82,6 +82,20 @@ The middle two terms together give the direct chi spring. Let h be the time step
 For n advances from this pair set A = a exp(72 n h). Whenever A ≤ 1, `launch_bound` proves that the same weighted bounds are A for p, A² for r − 19 and A³ for the difference between p and the scalar wave. For a tolerance ε in both unweighted position and velocity, choose a duration T with a exp(72 T) ≤ 1 and 24 (a exp(72 T))³ ≤ ε. Then `launch_shadow` covers every n h ≤ T. For fixed T and positive ε a sufficiently small positive launch always qualifies.
 
 These sufficient bounds are conservative. The constants 24 and 72 come from the error estimate. They do not enter the action. The theorem gives no maximum lifetime, general complex-data result, absolute units, or moving-detector conclusion.
+
+## Stage 21. Repeated readings with one launch
+
+[Window](KleinGordonFormal/Core/KleinGordon021Window.lean) applies Stage 20 to one freely evolving real orthogonal history. Choose a finite last window N. Both launch layers contain a cosine on the left of the cut x = N + 3 and a constant reference on the right. The centers are at 0 and 2N + 7. Chi starts at 19 everywhere and responds to the wave. A directed bond can change the first coordinate by at most one. This keeps the two **linear comparison** records inside their own initial patches for all the required samples. Stage 20 controls the nonlinear error.
+
+Each station reads four successive signed Psi values y0 through y3. Its dimensionless curvature reading is
+
+```text
+[(2 y1 - y0 - y2) y1 + (2 y2 - y1 - y3) y2] / (y1^2 + y2^2).
+```
+
+A common nonzero gain cancels. Successive samples of the reference tone cannot both vanish. For every fixed N, wave vector and positive tolerance, `all_windows` proves that all sufficiently small positive launches keep both denominators and the reference reading positive. The probe-to-reference ratio differs from the squared native mode energy divided by 361 by less than the tolerance **at every window from 0 through N**. No per-window retuning is used.
+
+The cut and station positions are preparation coordinates. The ratio uses local samples with synchronized windows. A ruler, clock synchronization by signals, and absolute units remain separate. The proof allows the required amplitude and separation to depend on the horizon.
 
 ## Independent action comparison
 
@@ -199,7 +213,7 @@ python scripts/verify_release.py
 
 The verifier builds the complete library, runs the publication audit, and
 rejects unexpected axiom dependencies. Individual stage audits are in
-`scripts/AuditStage001.lean` through `scripts/AuditStage020.lean`.
+`scripts/AuditStage001.lean` through `scripts/AuditStage021.lean`.
 
 ## Standalone paper
 
