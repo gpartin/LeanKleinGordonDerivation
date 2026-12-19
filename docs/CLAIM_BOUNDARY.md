@@ -124,6 +124,18 @@ R = 457 P D (38 + D) / 361 + P^3
 
 This is a sufficient test at a chosen tolerance. Its exponential can make it very conservative. The theorem assumes those bounds only on the finite interval. It does not predict how long they follow from the initial fields alone or prove that unrelated data remain in this real sector.
 
+## Stage 19. A local material comparison
+
+[LocalScale](../KleinGordonFormal/Core/KleinGordon019LocalScale.lean) places a cosine profile and a flat reference on separate C19 neighborhoods of the same middle layer. Both centers have the same nonzero real Psi amplitude b. Chi has magnitude 19 and is perpendicular to Psi on that layer. The proof varies both fields against arbitrary test directions and constructs a legal successor for every previous layer. Starting with two identical layers, chi strictly decreases at the reference on the next update.
+
+At each center read three consecutive values of the second real Psi component. Divide twice the middle value minus the earlier and later values by the middle value. The ratio of this reading at the cosine crest to the reading at the reference is exactly
+
+    1 + spaceSymbol(k) / (361 + b^2).
+
+The common nonzero sampling step cancels. With b measured in native amplitude units, these readings recover the spatial symbol without using the wave vector in the estimator. As b tends to zero through nonzero amplitudes, the ratio tends to the free squared mode energy divided by 361. A zero amplitude gives no usable reference.
+
+This comparison measures centered curvature over one update. It does not identify a unique wave vector, construct a sustained clock, time a return signal or calibrate physical distances.
+
 ## Finite action comparison
 
 The separate [C19Core bridge](../Bridge/README.md) proves equality of the shared periodic potential derivative and the local incident-star derivative. It uses a matching periodic lift and accounts for all incoming and outgoing directed bonds. The original library does not require the downstream comparison.
