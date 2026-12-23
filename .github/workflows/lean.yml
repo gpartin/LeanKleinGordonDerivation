@@ -19,3 +19,8 @@ jobs:
           build: false
       - name: Verify formal release
         run: python scripts/verify_release.py
+
+      - name: Verify accepted localization extension at pinned upstream proof
+        run: |
+          curl --fail --location --silent --show-error https://raw.githubusercontent.com/LeanPool/lean-pool/bb5157f0f70bf326aa913a00310efc2ad77979ad/LeanPool/DiscreteCombesThomas.lean -o "$RUNNER_TEMP/DiscreteCombesThomas.lean"
+          python Localization/verify.py --upstream-file "$RUNNER_TEMP/DiscreteCombesThomas.lean"

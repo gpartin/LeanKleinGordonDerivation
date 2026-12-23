@@ -32,6 +32,21 @@ theorem gives a matter amplitude bound of (M/9)(12/17)^n for every integer n
 not exceeding the Chebyshev distance to a finite set covering the unrecovered
 sites. It does not prove that such a profile exists or is stable.
 
+## Integrated tail and reviewer backport
+
+The accepted [LeanPool #1447](https://github.com/LeanPool/lean-pool/pull/1447)
+adds C19IntegratedTail.lean. For a supplied native rotating profile satisfying
+the same exterior hypotheses, the amplitude and its square are summable.
+The omitted squared mass outside the radius-n core window is between zero
+and 6859 * |S| * (M/9)^2 * (12/17)^(n+1), and the finite-window squared
+norm converges to the full norm. This is conditional localization, not a
+proof of a nonlinear core's existence or stability.
+
+The exact reviewed proof bodies are retained (native imports, Apache notice,
+and a scoped elaboration budget for the product-sum lemma are the only
+port adjustments). The upstream graph estimate is Michel Hua's proof,
+not a new result of this repository.
+
 ## Verify
 
 From the Klein–Gordon repo root, with the usual Lean 4.36.0 / Mathlib cache:

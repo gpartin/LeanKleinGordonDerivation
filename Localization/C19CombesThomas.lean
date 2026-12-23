@@ -1,3 +1,11 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+
 import KleinGordonFormal.Core.KleinGordon002ScalarTangent
 import LeanPool.DiscreteCombesThomas
 
@@ -9,6 +17,7 @@ Combes–Thomas estimate. Here we identify its conductances, diagonal and
 boundary forcing from the action-derived transverse matter update.
 -/
 
+
 namespace KleinGordonFormal.Localization
 
 open scoped BigOperators
@@ -16,7 +25,8 @@ open Finset
 
 noncomputable section
 
-private def bondRate (b : Bond) : ℝ := 2 * b.weight
+/-- Conductance of one directed C19 bond. -/
+def bondRate (b : Bond) : ℝ := 2 * b.weight
 
 private def conductance (bs : List Bond) (x y : Site) : ℝ :=
   (bs.map fun b => if shift x b = y then bondRate b else 0).sum
@@ -92,7 +102,7 @@ private theorem row_bound (P : Finset Site) (x : Site) :
 
 /-- Detuning from the uniform rest oscillator in the exact native time update.
 `gain` is cos Ω for a real harmonic profile of phase advance Ω per frame. -/
-def detuning (dt gain : ℝ) : ℝ := 361 - 2 * (1 - gain) / dt^2
+def detuning (dt gain : ℝ) : ℝ := 361 - 2 * (1 - gain) / dt ^ 2
 
 /-- A prescribed exterior: sites omitted from the patch contribute to its diagonal. -/
 def boundaryDiagonal (P : Finset Site) (x : Site) : ℝ :=
@@ -148,7 +158,7 @@ private theorem nativeEquation (P : Finset Site) (u : Site → ℝ) (x : Site)
       ring
   rw [hop] at hs
   field_simp [hdt]
-  linear_combination -hNative - dt^2 * hs
+  linear_combination -hNative - dt ^ 2 * hs
 
 /-- For every finite exterior patch, the native centered matter update forces a
 Combes–Thomas decay envelope whenever the harmonic frequency is below its gap.
@@ -162,7 +172,7 @@ theorem native_harmonic_exterior_decay (P : Finset Site) (u ψ : Site → ℝ)
     (hNative : ∀ x ∈ P, scalarNext chi0 dt (fun y => gain * u y) u x = gain * u x)
     {x : Site} (hx : x ∈ P) :
     |u x| ≤ 2 / detuning dt gain * Real.exp (-(μ * ψ x)) *
-      Real.sqrt (∑ y ∈ P, (Real.exp (μ * ψ y) * boundarySource P u y)^2) := by
+      Real.sqrt (∑ y ∈ P, (Real.exp (μ * ψ y) * boundarySource P u y) ^ 2) := by
   classical
   let V := ↥P
   have hv (x y : V) (hne : conductance directedBonds x.val y.val ≠ 0) :
@@ -191,8 +201,8 @@ theorem native_harmonic_exterior_decay (P : Finset Site) (u ψ : Site → ℝ)
       exact nativeEquation P u x.val hdt (hNative x.val x.property))
     ⟨x,hx⟩
   change |u x| ≤ _ * _ * Real.sqrt (∑ y : ↥P,
-    (Real.exp (μ * ψ y.val) * boundarySource P u y.val)^2) at H
-  rwa [Finset.sum_coe_sort P (fun y => (Real.exp (μ * ψ y) * boundarySource P u y)^2)] at H
+    (Real.exp (μ * ψ y.val) * boundarySource P u y.val) ^ 2) at H
+  rwa [Finset.sum_coe_sort P (fun y => (Real.exp (μ * ψ y) * boundarySource P u y) ^ 2)] at H
 
 /-- For the native step the rest edge is gain 1/2, i.e. Ω = π/3 on the principal branch. -/
 theorem native_detuning_pos_iff (gain : ℝ) :
@@ -223,7 +233,7 @@ theorem native_exterior_decay_at_rest_gap (P : Finset Site) (u ψ : Site → ℝ
     (hNative : ∀ x ∈ P, scalarNext chi0 (1 / 19) (fun y => gain * u y) u x = gain * u x)
     {x : Site} (hx : x ∈ P) :
     |u x| ≤ 2 / detuning (1 / 19) gain * Real.exp (-(nativeDecayRate gain * ψ x)) *
-      Real.sqrt (∑ y ∈ P, (boundarySource P u y)^2) := by
+      Real.sqrt (∑ y ∈ P, (boundarySource P u y) ^ 2) := by
   have hm := (native_detuning_pos_iff gain).2 hgain
   have h48 : (0 : ℝ) < 48 := by norm_num
   have hμ := LeanPool.DiscreteCombesThomas.combesThomasRate_nonneg hm.le h48
@@ -231,15 +241,15 @@ theorem native_exterior_decay_at_rest_gap (P : Finset Site) (u ψ : Site → ℝ
   have hb := native_harmonic_exterior_decay P u ψ (by norm_num : (1 / 19 : ℝ) ≠ 0)
     hm hμ hr hdist hNative hx
   have hs :
-      ∑ y ∈ P, (Real.exp (nativeDecayRate gain * ψ y) * boundarySource P u y)^2 =
-      ∑ y ∈ P, (boundarySource P u y)^2 := by
+      ∑ y ∈ P, (Real.exp (nativeDecayRate gain * ψ y) * boundarySource P u y) ^ 2 =
+      ∑ y ∈ P, (boundarySource P u y) ^ 2 := by
     apply Finset.sum_congr rfl
     intro y hy
     by_cases hf : boundarySource P u y = 0
     · simp [hf]
     · simp [hZero y hy hf]
   change |u x| ≤ 2 / detuning (1 / 19) gain * Real.exp (-(nativeDecayRate gain * ψ x)) *
-      Real.sqrt (∑ y ∈ P, (Real.exp (nativeDecayRate gain * ψ y) * boundarySource P u y)^2) at hb
+      Real.sqrt (∑ y ∈ P, (Real.exp (nativeDecayRate gain * ψ y) * boundarySource P u y) ^ 2) at hb
   rwa [hs] at hb
 
 
@@ -321,7 +331,7 @@ theorem native_exterior_decay_in_cells (P S : Finset Site) (hS : S.Nonempty) (u 
     {x : Site} (hx : x ∈ P) :
     |u x| ≤ 2 / detuning (1 / 19) gain *
       Real.exp (-(nativeDecayRate gain * distanceTo S hS x)) *
-      Real.sqrt (∑ y ∈ P, (boundarySource P u y)^2) := by
+      Real.sqrt (∑ y ∈ P, (boundarySource P u y) ^ 2) := by
   apply native_exterior_decay_at_rest_gap P u (distanceTo S hS) hgain _ _ hNative hx
   · rintro v _ _ _ ⟨b,hb,rfl⟩
     exact distanceTo_step hS v hb

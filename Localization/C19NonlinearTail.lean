@@ -1,3 +1,11 @@
+/-
+Copyright (c) 2026 G. D. Partin. All rights reserved.
+Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
+Authors: G. D. Partin
+-/
+
+/- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
+
 import Localization.C19CombesThomas
 import Localization.C19RotatingSector
 
@@ -8,6 +16,7 @@ The weighted variable is r*p. The lower bound on r is needed only where
 the exterior recursion is used or to recover p from the weighted variable.
 No derivative, flatness, or rate-of-recovery assumption is made on r.
 -/
+
 
 namespace KleinGordonFormal.Localization.Rotating
 
@@ -49,14 +58,14 @@ private theorem row_le (u : Profile) (x : Site) (M : ℝ)
 /-- At a site with sufficiently recovered substrate amplitude, the exact nonlinear
 matter equation contracts the bound on r*p relative to the 18 neighboring values. -/
 theorem nonlinear_exterior_step (p r : Profile) {lam M : ℝ} (x : Site)
-    (hLam : lam ≤ 317) (hr : 0 < r x) (hRecovered : 336 ≤ (r x)^2)
+    (hLam : lam ≤ 317) (hr : 0 < r x) (hRecovered : 336 ≤ (r x) ^ 2)
     (hp : 0 ≤ p x) (hMatter : matterLoad p r x = lam * p x)
     (hNbr : ∀ b ∈ directedBonds, r (shift x b) * p (shift x b) ≤ M) :
     r x * p x ≤ (12 / 17 : ℝ) * M := by
-  let q : ℝ := 361 * ((r x)^2 + (p x)^2 - lam) / (r x)^2
+  let q : ℝ := 361 * ((r x) ^ 2 + (p x) ^ 2 - lam) / (r x) ^ 2
   have hq : 20 ≤ q := by
     dsimp [q]
-    apply (le_div_iff₀ (by positivity : 0 < (r x)^2)).2
+    apply (le_div_iff₀ (by positivity : 0 < (r x) ^ 2)).2
     nlinarith [sq_nonneg (p x)]
   have hEq : lap (weighted p r) x + q * weighted p r x = 0 := by
     unfold matterLoad at hMatter
@@ -78,7 +87,7 @@ theorem nonlinear_exterior_decay_in_cells (p r : Profile) (S : Finset Site)
     (hS : S.Nonempty) {lam M : ℝ} (hLam : lam ≤ 317)
     (hr : ∀ y, 9 ≤ r y) (hp : ∀ y, 0 ≤ p y)
     (hM : ∀ y, r y * p y ≤ M)
-    (hRecovered : ∀ y ∉ S, 336 ≤ (r y)^2)
+    (hRecovered : ∀ y ∉ S, 336 ≤ (r y) ^ 2)
     (hMatter : ∀ y ∉ S, matterLoad p r y = lam * p y)
     (n : ℕ) (x : Site) (hx : (n : ℝ) ≤ distanceTo S hS x) :
     p x ≤ M / 9 * (12 / 17 : ℝ)^n := by
@@ -115,7 +124,7 @@ theorem native_rotating_nonlinear_tail (p r : Profile) (S : Finset Site) (hS : S
     {θ Ω M : ℝ} (hFreq : 722 * (1 - Real.cos Ω) ≤ 317)
     (hr : ∀ y, 9 ≤ r y) (hp : ∀ y, 0 ≤ p y)
     (hM : ∀ y, r y * p y ≤ M)
-    (hRecovered : ∀ y ∉ S, 336 ≤ (r y)^2)
+    (hRecovered : ∀ y ∉ S, 336 ≤ (r y) ^ 2)
     (live : nativeUpdate (1 / 19) (phaseField p r (Real.cos (θ - Ω), Real.sin (θ - Ω)))
       (phaseField p r (Real.cos θ, Real.sin θ))
       (phaseField p r (Real.cos (θ + Ω), Real.sin (θ + Ω))))

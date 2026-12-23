@@ -266,3 +266,8 @@ is recorded in [the tracker](docs/SUBMISSION_TRACKER.md).
 Project-authored content is available under [MIT](LICENSE) or
 [CC0-1.0](LICENSE-CC0), at the recipient's option. See
 [LICENSING.md](LICENSING.md) for scope and third-party terms.
+
+
+## Conditional rotating-profile localization
+
+The reviewed [localization extension](Localization/README.md) adds the native harmonic update, exponential matter-tail bound and integrated finite-window error bound from LeanPool #1447. It is independent of the existing default KG proof library and has a dedicated verifier.
