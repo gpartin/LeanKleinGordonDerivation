@@ -251,6 +251,10 @@ rejects unexpected axiom dependencies. Individual stage audits are in
 
 ## Standalone paper
 
+- G. D. Partin, *A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action* (2026), V1.0: [PDF](paper/lean_v405_to_kg_schrodinger.pdf) | [Zenodo DOI: 10.5281/zenodo.25028151](https://doi.org/10.5281/zenodo.25028151).
+- See [paper scope and license](paper/README.md); the archived paper covers the original fourteen-stage chain, not the newer extensions. Cite the exact code revision used separately.
+
+
 The publication-ready manuscript and its build instructions are in
 [`paper/`](paper/). The paper is pinned to the reviewed public source commit
 identified in its title page and reproduces the action, both continuum-limit
