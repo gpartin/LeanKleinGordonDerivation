@@ -1,5 +1,9 @@
-import KleinGordonFormal.Core.KleinGordon001RootAction
-import C19Core.Stationarity
+module
+
+public import KleinGordonFormal.Core.KleinGordon001RootAction
+public import C19Core.Stationarity
+
+@[expose] public section
 
 namespace KGBridge
 noncomputable section

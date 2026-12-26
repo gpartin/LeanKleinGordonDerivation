@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
@@ -6,8 +8,8 @@ Authors: G. D. Partin
 
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 
-import Localization.C19CombesThomas
-import Localization.C19RotatingSector
+public import Localization.C19CombesThomas
+public import Localization.C19RotatingSector
 
 /-!
 # Nonlinear matter-tail estimate with a varying substrate
@@ -17,6 +19,8 @@ the exterior recursion is used or to recover p from the weighted variable.
 No derivative, flatness, or rate-of-recovery assumption is made on r.
 -/
 
+
+@[expose] public section
 
 namespace KleinGordonFormal.Localization.Rotating
 

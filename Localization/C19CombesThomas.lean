@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
@@ -6,8 +8,8 @@ Authors: G. D. Partin
 
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 
-import KleinGordonFormal.Core.KleinGordon002ScalarTangent
-import LeanPool.DiscreteCombesThomas
+public import KleinGordonFormal.Core.KleinGordon002ScalarTangent
+public import LeanPool.DiscreteCombesThomas
 
 /-!
 # Exponential exterior decay for a native C19 matter mode
@@ -17,6 +19,8 @@ Combes–Thomas estimate. Here we identify its conductances, diagonal and
 boundary forcing from the action-derived transverse matter update.
 -/
 
+
+@[expose] public section
 
 namespace KleinGordonFormal.Localization
 

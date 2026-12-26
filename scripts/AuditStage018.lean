@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal.Core.KleinGordon018Shadow
 
 namespace KleinGordonFormal.Shadow

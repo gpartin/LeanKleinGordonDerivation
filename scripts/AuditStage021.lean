@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal.Core.KleinGordon021Window
 
 namespace KleinGordonFormal.Window

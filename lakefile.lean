@@ -8,3 +8,6 @@ require mathlib from git
 
 @[default_target]
 lean_lib KleinGordonFormal
+
+lean_lib Challenge
+lean_lib Solution

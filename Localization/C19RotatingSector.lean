@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
@@ -6,11 +8,11 @@ Authors: G. D. Partin
 
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 
-import KleinGordonFormal.Core.KleinGordon001RootAction
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import KleinGordonFormal.Core.KleinGordon001RootAction
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Exact rotating orthogonal sector of the native nonlinear action
@@ -20,6 +22,8 @@ the full sitewise variation in every coordinate, including out-of-sector
 components, rather than postulating a scalar effective force.
 -/
 
+
+@[expose] public section
 
 namespace KleinGordonFormal.Localization.Rotating
 

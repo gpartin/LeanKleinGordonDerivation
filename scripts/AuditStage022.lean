@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal.Core.KleinGordon022Integrated
 
 namespace KleinGordonFormal.Integrated

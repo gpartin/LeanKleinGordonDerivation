@@ -1,3 +1,5 @@
+module
+
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
@@ -6,15 +8,17 @@ Authors: G. D. Partin
 
 /- Adapted from the MIT-licensed gpartin/LeanKleinGordonDerivation. -/
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
 
 /-! Small certificates used by the analytic proof in ROTATING_CORE.md.
 These do not certify existence of a minimizing profile or its infinite-volume limit. -/
 
+
+@[expose] public section
 
 namespace KleinGordonFormal.Localization.RotatingCore
 

@@ -1,0 +1,88 @@
+version: "v0.4"
+project:
+  name: "Finite-horizon error estimate for the C19 Klein–Gordon lattice scheme"
+  description: >-
+    A machine-checked finite-horizon stability and consistency estimate for the
+    centered scalar C19 lattice scheme in native units. For smooth standard
+    Klein–Gordon reference waves whose weighted bond Hessian equals the
+    Cartesian spatial Laplacian, the uniform layer-position and backward-velocity
+    errors are each at most exp(458 T) (E0 + T (Mt h^2/12 + 2 Ms)).
+    Here 0 < h ≤ 1, n h ≤ T, E0 is a uniform initial phase mismatch, and
+    Mt and Ms bound fourth time and positive-bond directional derivatives.
+    The result compares an explicitly specified discrete scalar evolution with
+    a continuum reference; it does not experimentally validate a physical theory.
+  authors:
+    - "G. D. Partin"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. D. Partin"
+repository:
+  role: substantive-development
+classification:
+  arxiv: ["math.NA", "math-ph"]
+  msc2020: ["65M12", "65M06"]
+sources:
+  - title: "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action, version 2.0"
+    authors: ["G. D. Partin"]
+    id: "10.5281/zenodo.25644362"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25644362"
+    relationship: "formalizes"
+    note: "Finite-horizon estimate in Stages 11–14; source already formalized in the owner repository. This submission isolates its mathematical statement."
+    license: "CC-BY-NC-ND-4.0"
+    author_endorsement: "participated"
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/pull/1264"
+    relationship: "adapts"
+    note: "Reviewed LeanPool version, with strengthened isotropy premise and C19 Hessian compatibility; changes backported to owner repository."
+status:
+  scope: >-
+    Only the finite-horizon bound in Stage 13 is submitted for comparison.
+    It is a real scalar, selected linearized transverse-branch result;
+    the long-wave directional fourth-derivative defect must be bounded.
+    It does not assert arbitrary fixed-data spatial-mesh convergence,
+    nonlinear full-field convergence, instantaneous velocity convergence,
+    physical mass calibration, or experimental validation. The entire
+    original proof development remains in this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - "Uniform finite-horizon position and backward-velocity errors bounded by exp(458 T) (E0 + T (Mt h^2/12 + 2 Ms))."
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT / Codex-assisted Lean development and verification"
+      tool_setup: "AI assistance under project direction; Lean and Mathlib proofs, standard-axiom audit, and LeanPool review. Earlier exact model identifiers not recorded in the repository."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local and CI environments"
+      prompting_notes: "Project-directed derivation, repair, formal checking, scope review."
+    - method: "agent"
+      models: []
+      framework: "OpenAI ChatGPT"
+      tool_setup: "Prepared auditable Challenge and Solution bridge, preserving original core proof; independent verification via Lean and Palomar workflow."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "local/cloud and CI environments"
+      prompting_notes: "Use existing theorem, pin source, expose explicit geometry, disclose hypotheses; no unsupported physical claims."
+  spend_usd: "not tracked"
+  notes: "G. D. Partin directed the project; AI assisted porting and verification, as disclosed in publication/NOTICE.md. No claim of human line-by-line review of the newly prepared adapter."
+fidelity:
+  divergences: "The compared statement expresses native definitions using tuples and explicit constants, with equivalent layer and velocity error predicates. It isolates one existing result. All assumptions retained; no new physical assertions."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "The existing KG theorem was accepted by LeanPool review in PR #1264; see public review and docs/LEANPOOL_BACKPORT_AUDIT.md. The new Palomar interface is an AI-assisted presentation of the accepted theorem, independently checked by Lean; Palomar editorial review is still pending."
+alignment:
+  namespace: "PalomarC19KG"
+  statements:
+    - source: "Version 2.0 preprint, finite-horizon estimate; original theorem KleinGordonFormal.smooth_standard_KG_general_convergence"
+      lean: "PalomarC19KG.finite_horizon_KG_convergence"
+      module: "Solution"
+      status: "proved"
+      note: "Exact native constant bound, smoothness and isotropy assumptions, with explicit stencil and layer error readout."
+acknowledgements: "Lean, Mathlib contributors, LeanPool reviewers, C19 second-moment geometry antecedents documented in docs/LEANPOOL_BACKPORT_AUDIT.md, and AI assistance disclosed above."

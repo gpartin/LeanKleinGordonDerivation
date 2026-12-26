@@ -1,12 +1,14 @@
+module
+
 /-
 Copyright (c) 2026 G. D. Partin. All rights reserved.
 Released under Apache 2.0 license as described in publication/LICENSE-LeanPool.
 Authors: G. D. Partin
 -/
 
-import Localization.C19NonlinearTail
-import Mathlib.Analysis.Normed.Ring.InfiniteSum
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Localization.C19NonlinearTail
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 
 /-!
 # Summable rotating profiles and certified spatial truncation
@@ -18,6 +20,8 @@ distance to the omitted region. The truncation concerns a given infinite
 profile, without asserting that a finite-domain evolution reproduces it.
 -/
 
+
+@[expose] public section
 
 namespace KleinGordonFormal.Localization.Rotating
 

@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal.Core.KleinGordon013SmoothConsistency
 
 namespace KleinGordonFormal

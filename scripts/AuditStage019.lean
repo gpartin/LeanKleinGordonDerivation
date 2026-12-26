@@ -1,3 +1,5 @@
+module
+
 import KleinGordonFormal.Core.KleinGordon019LocalScale
 
 namespace KleinGordonFormal.LocalScale
