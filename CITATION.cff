@@ -22,6 +22,16 @@ abstract: >-
   Klein-Gordon reference families in the stated long-wave regime. It does not
   prove nonlinear evolution convergence, a physical particle, or SI
   calibration.
+references:
+  - type: article
+    title: "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action"
+    authors:
+      - family-names: "Partin"
+        given-names: "G. D."
+        orcid: "https://orcid.org/0009-0004-0327-6528"
+    year: 2026
+    version: "V1.0"
+    doi: "10.5281/zenodo.25028151"
 preferred-citation:
   type: article
   title: "A Lean Verified Derivation of Klein-Gordon and Schrödinger Limits from a Two Field C19 Lattice Action"
@@ -30,6 +40,6 @@ preferred-citation:
       given-names: "G. D."
       orcid: "https://orcid.org/0009-0004-0327-6528"
   year: 2026
-  version: "V1.0"
-  doi: "10.5281/zenodo.25028151"
-  url: "https://zenodo.org/records/25028151"
+  version: "2.0"
+  doi: "10.5281/zenodo.25644362"
+  url: "https://zenodo.org/records/25644362"
