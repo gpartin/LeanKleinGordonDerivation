@@ -277,3 +277,5 @@ Project-authored content is available under [MIT](LICENSE) or
 ## Conditional rotating-profile localization
 
 The reviewed [localization extension](Localization/README.md) adds the native harmonic update, exponential matter-tail bound and integrated finite-window error bound from LeanPool #1447. It is independent of the existing default KG proof library and has a dedicated verifier.
+
+[Support independent mathematical research](https://emergentphysicslab.com/sponsor)
