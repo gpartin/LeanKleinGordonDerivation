@@ -49,7 +49,7 @@ not a new result of this repository.
 
 ## Verify
 
-From the Klein–Gordon repo root, with the usual Lean 4.36.0 / Mathlib cache:
+From the Klein–Gordon repo root, with the usual Lean 4.37.0 / Mathlib cache:
 
 ```sh
 python Localization/verify.py PATH_TO_LOCAL_LEANPOOL_CHECKOUT
