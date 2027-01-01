@@ -46,7 +46,6 @@ theorem limiting_energy_eq_independent_laplacian (ξ : FourierSpace) :
       361 - 12 * TauCeti.laplacianSymbol ξ := by
   rw [limitingEnergySq, c19_speed_squared, wave_norm_sq_eq_independent_symbol]
   norm_num [square, chi0]
-  <;> ring
 
 /-- Actual exact-native sampled energies converge to the independent
 Laplacian symbol; no continuum equation is assumed as a premise. -/
@@ -85,7 +84,7 @@ native histories. The spatial operator below is the imported Mathlib Laplacian,
 not the package-local Cartesian derivative definition. -/
 def independentKGReadout (positive : Bool) (ξ : FourierSpace) (t : ℝ)
     (x : FourierSpace) : ℝ :=
-  Real.cos (⟪(2 * Real.pi) • ξ, x⟫_ℝ -
+  Real.cos (⟪(2 * Real.pi) • ξ, x⟫ -
     continuumFrequency positive (fourierWaveVector ξ) * t)
 
 /-- The independent spatial-coordinate presentation is the existing native
@@ -97,7 +96,8 @@ theorem independent_kg_readout_eq_native_wave (positive : Bool)
         (continuumFrequency positive (fourierWaveVector ξ)) t (x 0) (x 1) (x 2) := by
   unfold independentKGReadout waveAt fourierWaveVector
   simp [PiLp.inner_apply, Fin.sum_univ_three, inner_smul_left]
-  <;> ring
+  congr 1
+  ring
 
 private theorem second_cos_offset (a b x : ℝ) :
     deriv (deriv (fun z : ℝ => Real.cos (a + b * z))) x =
@@ -112,7 +112,7 @@ theorem independent_kg_readout_time (positive : Bool) (ξ x : FourierSpace)
       -(continuumFrequency positive (fourierWaveVector ξ)) ^ 2 *
         independentKGReadout positive ξ t x := by
   unfold independentKGReadout
-  let a := ⟪(2 * Real.pi) • ξ, x⟫_ℝ
+  let a := ⟪(2 * Real.pi) • ξ, x⟫
   let ω := continuumFrequency positive (fourierWaveVector ξ)
   change deriv (deriv (fun s : ℝ => Real.cos (a - ω * s))) t =
     -ω ^ 2 * Real.cos (a - ω * t)
@@ -124,17 +124,18 @@ theorem independent_kg_readout_space (positive : Bool) (ξ x : FourierSpace)
       TauCeti.laplacianSymbol ξ * independentKGReadout positive ξ t x := by
   let ω := continuumFrequency positive (fourierWaveVector ξ)
   let w : FourierSpace := (2 * Real.pi) • ξ
-  change Δ (fun z => Real.cos (⟪w, z⟫_ℝ - ω * t)) x =
-    TauCeti.laplacianSymbol ξ * Real.cos (⟪w, x⟫_ℝ - ω * t)
-  have heq : (fun z : FourierSpace => Real.cos (⟪w,z⟫_ℝ - ω*t)) =
-      (fun z => (fun a : ℝ => Real.cos (-ω*t + 1*a)) ⟪w,z⟫_ℝ) := by
+  change Δ (fun z => Real.cos (⟪w, z⟫ - ω * t)) x =
+    TauCeti.laplacianSymbol ξ * Real.cos (⟪w, x⟫ - ω * t)
+  have heq : (fun z : FourierSpace => Real.cos (⟪w,z⟫ - ω*t)) =
+      (fun z => (fun a : ℝ => Real.cos (-ω*t + 1*a)) ⟪w,z⟫) := by
     funext z
     congr 1
     ring
   rw [heq, TauCeti.laplacian_comp_inner, second_cos_offset]
-  rw [TauCeti.laplacianSymbol_apply]
+  have ha : -ω * t + 1 * ⟪w, x⟫ = ⟪w, x⟫ - ω * t := by ring
+  rw [ha, TauCeti.laplacianSymbol_apply]
   simp [w, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, smul_eq_mul]
-  <;> ring
+  ring
 
 /-- A source-derived nonzero real field solves the imported spatial Laplacian
 Klein-Gordon equation; neither the mass nor speed is refitted. -/
@@ -157,8 +158,7 @@ theorem native_schrodinger_frequency_eq_independent_symbol (ξ : FourierSpace) :
     schrodingerSymbol (fourierWaveVector ξ) =
       -(6 / 19 : ℝ) * TauCeti.laplacianSymbol ξ := by
   rw [schrodingerSymbol, kinetic_sq_eq_independent_symbol]
-  norm_num [chi0]
-  <;> ring
+  norm_num [chi0]; ring
 
 theorem native_slow_envelope_frequency_limit (ξ : FourierSpace) :
     Tendsto (fun h => scaledEnvelopeFrequency h (fourierWaveVector ξ))
@@ -200,6 +200,8 @@ theorem independent_kinetic_positive_of_nonzero (ξ : FourierSpace) (hξ : ξ �
     0 < modeKineticSq (fourierWaveVector ξ) := by
   rw [kinetic_sq_eq_independent_symbol, TauCeti.laplacianSymbol_apply]
   have hn : 0 < ‖ξ‖ := norm_pos_iff.mpr hξ
+  rw [show -12 * -(4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) =
+      48 * Real.pi ^ 2 * ‖ξ‖ ^ 2 by ring]
   positivity
 
 /-- Non-vacuity: a concrete positive Fourier direction yields an actual exact
