@@ -131,7 +131,9 @@ theorem independent_kg_readout_space (positive : Bool) (ξ x : FourierSpace)
     funext z
     congr 1
     ring
-  rw [heq, TauCeti.laplacian_comp_inner, second_cos_offset]
+  have hsp := TauCeti.laplacian_comp_inner
+    (fun a : ℝ => Real.cos (-ω * t + 1 * a)) w x
+  rw [heq, hsp, second_cos_offset]
   have ha : -ω * t + 1 * ⟪w, x⟫ = ⟪w, x⟫ - ω * t := by ring
   rw [ha, TauCeti.laplacianSymbol_apply]
   simp [w, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, smul_eq_mul]
