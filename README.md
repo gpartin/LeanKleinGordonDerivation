@@ -279,3 +279,20 @@ Project-authored content is available under [MIT](LICENSE) or
 The reviewed [localization extension](Localization/README.md) adds the native harmonic update, exponential matter-tail bound and integrated finite-window error bound from LeanPool #1447. It is independent of the existing default KG proof library and has a dedicated verifier.
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
+
+### Independent library target
+
+`KleinGordonFormal.Core.IndependentTauCetiTarget` pins TauCeti
+`8da081f38942c3b2b4930ac863f772106d6ef9d8` under the same Lean 4.37.0 / Mathlib
+toolchain. The accepted native exact sampled-mode recurrence converges to
+TauCeti's independent Fourier Laplacian symbol, with the original explicit
+spatial error bound. The corresponding real KG mode satisfies the imported
+spatial Laplacian equation with squared speed 12 and rest gap 19. The
+source-derived rest-phase-subtracted slow envelope converges pointwise to
+TauCeti's Schrödinger Fourier phase multiplier at inherited time scale 6/19.
+A nonzero Fourier direction has an exact native sample witness.
+
+This is a sequential mode/readout result; it does not claim a general L²
+propagator convergence, nonlinear packet convergence, empirical validation,
+or a new independent reconstruction of the framework. The existing general
+evolution theorem and all previous audits remain unchanged.

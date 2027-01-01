@@ -18,4 +18,6 @@ public import KleinGordonFormal.Core.KleinGordon022Integrated
 
 public import KleinGordonFormal.Core.KleinGordon023Calibration
 
+public import KleinGordonFormal.Core.IndependentTauCetiTarget
+
 /-! Public entry point for KLEINGORDON-001 through KLEINGORDON-023. -/

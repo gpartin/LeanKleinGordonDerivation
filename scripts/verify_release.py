@@ -22,13 +22,14 @@ def run(*command: str) -> str:
     completed = subprocess.run(
         command,
         cwd=ROOT,
-        check=True,
+        check=False,
         text=True,
         encoding="utf-8",
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
-    print(completed.stdout, end="")
+    print(completed.stdout, end="", flush=True)
+    completed.check_returncode()
     return completed.stdout
 
 
@@ -90,6 +91,7 @@ def main() -> int:
         "AuditStage021.lean": 9,
         "AuditStage022.lean": 10,
         "AuditStage023.lean": 6,
+        "AuditStage024.lean": 7,
     }
     for filename, expected in stage_reports.items():
         report = run("lake", "env", "lean", f"scripts/{filename}")
