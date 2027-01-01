@@ -1,0 +1,8 @@
+import KleinGordonFormal
+#print axioms KleinGordonFormal.native_sampled_energy_to_independent_target
+#print axioms KleinGordonFormal.native_spatial_error_against_independent_target
+#print axioms KleinGordonFormal.independent_kg_readout_eq_native_wave
+#print axioms KleinGordonFormal.native_kg_solves_independent_laplacian
+#print axioms KleinGordonFormal.native_slow_envelope_error
+#print axioms KleinGordonFormal.native_rest_envelope_to_independent_phase
+#print axioms KleinGordonFormal.independent_native_mode_witness
