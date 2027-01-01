@@ -22,13 +22,14 @@ def run(*command: str) -> str:
     completed = subprocess.run(
         command,
         cwd=ROOT,
-        check=True,
+        check=False,
         text=True,
         encoding="utf-8",
         stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,
     )
-    print(completed.stdout, end="")
+    print(completed.stdout, end="", flush=True)
+    completed.check_returncode()
     return completed.stdout
 
 
