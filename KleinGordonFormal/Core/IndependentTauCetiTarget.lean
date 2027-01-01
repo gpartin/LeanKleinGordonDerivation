@@ -136,8 +136,9 @@ theorem independent_kg_readout_space (positive : Bool) (ξ x : FourierSpace)
   rw [heq, hsp, second_cos_offset]
   have ha : -ω * t + 1 * ⟪w, x⟫ = ⟪w, x⟫ - ω * t := by ring
   rw [ha, TauCeti.laplacianSymbol_apply]
-  simp [w, norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, smul_eq_mul]
-  ring
+  simp [w, norm_smul, Real.norm_eq_abs, mul_pow, smul_eq_mul]
+  ring_nf
+  simp
 
 /-- A source-derived nonzero real field solves the imported spatial Laplacian
 Klein-Gordon equation; neither the mass nor speed is refitted. -/
